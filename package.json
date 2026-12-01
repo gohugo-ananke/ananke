@@ -39,7 +39,7 @@
     "cheerio": "1.2.0",
     "dotenv": "18.0.10",
     "html-validate": "11.21.1",
-    "lint-staged": "17.6.1",
+    "lint-staged": "17.6.2",
     "lockfile-lint": "5.1.0",
     "release-it": "21.1.2",
     "simple-git-hooks": "2.14.0",
