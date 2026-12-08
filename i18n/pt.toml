@@ -2,7 +2,7 @@
 other = "Mais"
 
 [allTitle]
-other = "Todo o {{.Title }}"
+other = "Tudo de {{.Title }}"
 
 [recentTitle]
 other = "{{.Title }} Recentes"
