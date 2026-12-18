@@ -6,7 +6,7 @@ Ananke is a Hugo theme distributed as `github.com/gohugo-ananke/ananke/v2` and a
 * Preserve unrelated changes. Understand, verify, and take responsibility for contributed material.
 * Use npm and retain `package-lock.json`.
 * Update `gohugo-ananke/documentation` for user-facing changes.
-* Use Conventional Commits and focused branches targeting `development`. Only promotion from `development` targets `main`. Use rebase or squash merges only; keep history linear.
+* Use Conventional Commits and focused branches targeting `development`. Only promotion from `development` targets `main`: promote with `npm run promote`, a fast-forward push, never with GitHub's "Rebase and merge". Merge regular pull requests into `development` with squash. Keep history linear.
 * Do not inspect, check, or commit `scratch/`. Read `.agents/instructions/scratch.instructions.md` before working there under explicit user instructions.
 
 ## Instruction discovery

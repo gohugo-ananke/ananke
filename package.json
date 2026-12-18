@@ -56,6 +56,7 @@
     "lint:typescript": "tsc -p tsconfig.json --noEmit",
     "lint:yaml": "yamllint --config-file .yamllint.yml .",
     "prepare": "simple-git-hooks install",
+    "promote": "node scripts/promote.ts",
     "release": "release-it --config .release-it.ts",
     "release:pre": "release-it --preRelease=prerelease --config .release-it.ts",
     "server": "hugo server --environment documentation",
