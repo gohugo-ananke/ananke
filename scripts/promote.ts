@@ -114,7 +114,10 @@ function lines(text: string): string[] {
  */
 function githubRepository(remote: string): string {
   const url = runOrFail("git", ["remote", "get-url", remote]);
-  const match = /github\.com[:/]([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(url);
+  const match =
+    /^(?:https:\/\/(?:[^@/]+@)?github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(
+      url,
+    );
 
   if (!match) {
     fail(`Remote ${remote} (${url}) does not point to a GitHub repository.`);
