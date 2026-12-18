@@ -29,7 +29,14 @@ Thanks for helping improve Ananke. This document describes the current contribut
 
 The project follows a structured release workflow based on conventional commits, staging branches, and automated versioning.
 
-For details, see [Branch Strategy](#branch-strategy). Publish a stable theme release from `main` before publishing the matching documentation. The documentation production build resolves the latest stable theme without changing its checked-in dependency files; preview builds can select an unreleased ref. Follow the [release and publication order](https://gohugo-ananke.github.io/documentation/help/development/#release-and-publication-order), and confirm the resolved theme version in the documentation build log.
+For details, see [Branch Strategy](#branch-strategy). A stable release takes two commands on `main`:
+
+1. `npm run promote` pushes `development` to `main` as a fast-forward. It stops if the CI checks of the `development` head have not passed, or if a fast-forward is not possible. Use `npm run promote -- --dry-run` to see what it would do. An open promotion pull request from `development` to `main` is marked as merged automatically.
+2. `npm run release` creates the release. After a stable release, it runs `npm run promote -- --sync-development`, which pushes the release commit to `development` as a fast-forward. This push needs a role that can bypass the rules of `development`, because the new commit has no CI result yet.
+
+Do not use GitHub's "Rebase and merge" for promotions. It creates new commits on `main`, and `development` then needs a force-push to match `main` again.
+
+Publish a stable theme release from `main` before publishing the matching documentation. The documentation production build resolves the latest stable theme without changing its checked-in dependency files; preview builds can select an unreleased ref. Follow the [release and publication order](https://gohugo-ananke.github.io/documentation/help/development/#release-and-publication-order), and confirm the resolved theme version in the documentation build log.
 
 When a stable release is published, the workflow `.github/workflows/template-update-dispatch.yml` starts the "Update Ananke release" workflow in `template-hugo-mod` and `template-git-submod`. It skips pre-releases. For the Hugo Module template, it first waits until `proxy.golang.org` lists the new tag (up to 40 minutes). It needs the repository secret `ANANKE_TEMPLATE_DISPATCH_TOKEN`: a fine-grained personal access token with access to only the two template repositories and the permission "Actions: read and write". Renew this token before it expires, because the workflow cannot start the template updates without it. The expiry date and the renewal steps are in [Renew the template dispatch token](.github/TEMPLATE_DISPATCH_TOKEN.md). The daily schedule in the template repositories stays as a backup. To run the dispatch again, for example after you renew the token, start the workflow manually; it uses the latest stable release.
 
@@ -75,13 +82,13 @@ flowchart LR
  main --> development
 ```
 
-This repository uses a linear, rebase-based branch model. Long-lived branches MUST stay connected to `main`, and merge commits MUST NOT be introduced.
+This repository uses a linear branch model. `main` and `development` MUST share the same commits: `main` only moves forward to commits that are already on `development`, and `development` only receives release commits from `main` as fast-forwards. Merge commits MUST NOT be introduced.
 
 ### Long-lived branches
 
 | Branch | Purpose | Release role | Write policy | Merge |
 | --- | --- | --- | --- | --- |
-| `main` | Stable source of truth | releases | Protected. Only receives reviewed PRs from `development`. | Rebase |
+| `main` | Stable source of truth | releases | Only receives fast-forward promotions of `development` (`npm run promote`). | Fast-forward |
 | `development` | Active development | pre-releases | Feature, fix, chore, and documentation PRs target this branch. | Squash |
 
 ### Branch naming

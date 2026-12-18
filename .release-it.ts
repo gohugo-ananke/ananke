@@ -62,6 +62,11 @@ const config: Config = createReleaseConfig({
     ],
   },
   overrides: {
+    // After a stable release, development gets the release commit as a
+    // fast-forward, so both branches keep the same history.
+    hooks: preReleaseRun
+      ? {}
+      : { "after:release": "node scripts/promote.ts --sync-development" },
     git: {
       requireCleanWorkingDir: true,
       requireBranch: currentBranch,

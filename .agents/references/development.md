@@ -30,7 +30,7 @@ Select checks relevant to the change. Exclude `scratch/` from searches and check
 
 Follow neighbouring Hugo template and CSS conventions. Existing TypeScript uses two spaces; Biome uses space indentation. Keep Markdown paragraphs on one source line, and use descriptive filenames consistent with neighbouring files.
 
-Use branches such as `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>`, or `refactor/<topic>`. Regular pull requests target `development` for squash merging; promotion to `main` uses rebase merging. Do not introduce merge commits.
+Use branches such as `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>`, or `refactor/<topic>`. Regular pull requests target `development` for squash merging. Promotion to `main` is a fast-forward push with `npm run promote` (`scripts/promote.ts`), never GitHub's "Rebase and merge", so that both branches keep the same commits. After a stable release, release-it runs `npm run promote -- --sync-development` to fast-forward `development` to the release commit. Do not introduce merge commits.
 
 Use commit messages such as `fix(layouts): correct summary dates`. Pull requests need a summary, motivation, validation results, linked issues, and screenshots for visual changes. Complete `.github/pull_request_template.md` and update documentation for user-facing changes.
 
