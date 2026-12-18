@@ -31,7 +31,7 @@ The project follows a structured release workflow based on conventional commits,
 
 For details, see [Branch Strategy](#branch-strategy). A stable release takes two commands on `main`:
 
-1. `npm run promote` pushes `development` to `main` as a fast-forward. It stops if the CI checks of the `development` head have not passed, or if a fast-forward is not possible. Use `npm run promote -- --dry-run` to see what it would do. An open promotion pull request from `development` to `main` is marked as merged automatically.
+1. `npm run promote` pushes `development` to `main` as a fast-forward. It stops if the CI checks of the `development` head are missing, still running, or failed, or if a fast-forward is not possible. Use `npm run promote -- --dry-run` to see what it would do. An open promotion pull request from `development` to `main` is marked as merged automatically.
 2. `npm run release` creates the release. After a stable release, it runs `npm run promote -- --sync-development`, which pushes the release commit to `development` as a fast-forward. This push needs a role that can bypass the rules of `development`, because the new commit has no CI result yet.
 
 Do not use GitHub's "Rebase and merge" for promotions. It creates new commits on `main`, and `development` then needs a force-push to match `main` again.

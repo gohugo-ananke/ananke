@@ -24,8 +24,12 @@ checks of the development head have passed.
 Options:
   --sync-development  Push main to development as a fast-forward instead,
                       for example after a release commit on main.
+  --allow-no-checks   Continue when the development head has no CI checks at
+                      all. Only for repositories without CI on development.
+                      Pending or failed checks still stop the promotion.
   --dry-run           Show what would happen; push nothing.
-  --remote <name>     Git remote to use (default: origin).
+  --remote <name>     Git remote to use (default: origin). It must point to
+                      a GitHub repository.
   -h, --help          Show this help.`;
 
 const MAIN = "main";
@@ -105,19 +109,25 @@ function lines(text: string): string[] {
 }
 
 /**
+ * Returns `owner/name` of the GitHub repository that the remote points to, so
+ * that the CI checks come from the same repository as the push.
+ */
+function githubRepository(remote: string): string {
+  const url = runOrFail("git", ["remote", "get-url", remote]);
+  const match = /github\.com[:/]([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(url);
+
+  if (!match) {
+    fail(`Remote ${remote} (${url}) does not point to a GitHub repository.`);
+  }
+
+  return `${match[1]}/${match[2]}`;
+}
+
+/**
  * Reads the check runs (GitHub Actions and apps) and the commit statuses
  * (for example Netlify) of a commit.
  */
-function readChecks(sha: string): Check[] {
-  const repository = runOrFail("gh", [
-    "repo",
-    "view",
-    "--json",
-    "nameWithOwner",
-    "--jq",
-    ".nameWithOwner",
-  ]);
-
+function readChecks(repository: string, sha: string): Check[] {
   const checkRuns = runOrFail("gh", [
     "api",
     "--paginate",
@@ -162,12 +172,22 @@ function readChecks(sha: string): Check[] {
   return checks;
 }
 
-function requirePassingChecks(sha: string): void {
-  const checks = readChecks(sha);
+function requirePassingChecks(
+  repository: string,
+  sha: string,
+  allowNoChecks: boolean,
+): void {
+  const checks = readChecks(repository, sha);
 
   if (checks.length === 0) {
+    if (!allowNoChecks) {
+      fail(
+        `No CI checks found for ${sha.slice(0, 12)} in ${repository}. CI may not have started yet: wait and try again. Use --allow-no-checks only for a repository without CI on ${DEVELOPMENT}.`,
+      );
+    }
+
     console.warn(
-      `Notice: no CI checks found for ${sha.slice(0, 12)}. Continuing without a CI result.`,
+      `Notice: no CI checks found for ${sha.slice(0, 12)} in ${repository}. Continuing, because --allow-no-checks is set.`,
     );
     return;
   }
@@ -236,6 +256,7 @@ function updateLocalBranch(branch: string, sha: string): void {
 function main(): void {
   let values: {
     "sync-development": boolean;
+    "allow-no-checks": boolean;
     "dry-run": boolean;
     remote: string;
     help: boolean;
@@ -245,6 +266,7 @@ function main(): void {
     ({ values } = parseArgs({
       options: {
         "sync-development": { type: "boolean", default: false },
+        "allow-no-checks": { type: "boolean", default: false },
         "dry-run": { type: "boolean", default: false },
         remote: { type: "string", default: "origin" },
         help: { type: "boolean", short: "h", default: false },
@@ -268,6 +290,11 @@ function main(): void {
   const remote = values.remote;
   const source = sync ? MAIN : DEVELOPMENT;
   const target = sync ? DEVELOPMENT : MAIN;
+
+  // A remote name that starts with "-" would be read as a Git option.
+  if (!/^[\w.][\w.-]*$/.test(remote)) {
+    fail(`Invalid remote name: ${remote}`);
+  }
 
   runOrFail("git", ["fetch", "--quiet", remote, MAIN, DEVELOPMENT]);
 
@@ -310,7 +337,13 @@ function main(): void {
     `Moving ${target} from ${targetSha.slice(0, 12)} to ${sourceSha.slice(0, 12)} (${count} ${count === 1 ? "commit" : "commits"}):\n${commits}`,
   );
 
-  if (!sync) requirePassingChecks(sourceSha);
+  if (!sync) {
+    requirePassingChecks(
+      githubRepository(remote),
+      sourceSha,
+      values["allow-no-checks"],
+    );
+  }
 
   const pushArgs = ["push", remote, `${sourceSha}:refs/heads/${target}`];
 
