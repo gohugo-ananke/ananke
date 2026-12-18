@@ -278,7 +278,7 @@ function main(): void {
     console.log(
       `${target} and ${source} are the same (${sourceSha.slice(0, 12)}). Nothing to do.`,
     );
-    updateLocalBranch(target, sourceSha);
+    if (!dryRun) updateLocalBranch(target, sourceSha);
     return;
   }
 
