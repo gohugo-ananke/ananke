@@ -1,5 +1,55 @@
 # Changelog
 
+## [2.24.0](https://github.com/gohugo-ananke/ananke/compare/v2.23.0...v2.24.0) (2026-12-18)
+
+### Feat
+
+* **i18n:** show language labels in the language switcher ([8269245](https://github.com/gohugo-ananke/ananke/commit/8269245c6edc93bd6ca9564cf0a12f93714d6a15)), closes [#707](https://github.com/gohugo-ananke/ananke/issues/707)
+
+### Fix
+
+* **footer:** show the copyright on small screens ([039de0c](https://github.com/gohugo-ananke/ananke/commit/039de0cc607a6558ed8dd37bfdb884066ff54305)), closes [#449](https://github.com/gohugo-ananke/ananke/issues/449)
+* **i18n:** change Portuguese allTitle into a gender-neutral translation ([#1155](https://github.com/gohugo-ananke/ananke/issues/1155)) ([5f947fa](https://github.com/gohugo-ananke/ananke/commit/5f947fa7457f1f71833a2dbf6412fa2973d4eb4f)), closes [#1154](https://github.com/gohugo-ananke/ananke/issues/1154)
+* **i18n:** use the singular unit in the English reading time ([0df36e8](https://github.com/gohugo-ananke/ananke/commit/0df36e86dab038569301fe01326901ce856bf3fb)), closes [#870](https://github.com/gohugo-ananke/ananke/issues/870)
+* **layouts:** migrate reserved page field lookups ([#1133](https://github.com/gohugo-ananke/ananke/issues/1133)) ([f576279](https://github.com/gohugo-ananke/ananke/commit/f57627951304b21dbd807185b08b8ae2da040f45))
+* **layouts:** skip the home introduction when it has no content ([f6db2ff](https://github.com/gohugo-ananke/ananke/commit/f6db2ffa757d50f3167846bef57a9b9afd796fd1)), closes [#663](https://github.com/gohugo-ananke/ananke/issues/663)
+
+### Build
+
+* **deps:** bump actions/upload-artifact from 4.6.2 to 7.0.2 ([#1145](https://github.com/gohugo-ananke/ananke/issues/1145)) ([8b9a0e6](https://github.com/gohugo-ananke/ananke/commit/8b9a0e670a3449675b5d9fe5387028689414662c))
+* **deps:** bump peaceiris/actions-hugo from 3.2.1 to 3.3.0 ([#1152](https://github.com/gohugo-ananke/ananke/issues/1152)) ([43fe481](https://github.com/gohugo-ananke/ananke/commit/43fe481c6735814cdbc8c90fdf00ce41f6e46d7f))
+* **deps:** update dependencies ([fb504ba](https://github.com/gohugo-ananke/ananke/commit/fb504bac002696e722b8da1cde7fda5e352676d2))
+
+### Chore
+
+* **skills:** add draft release workflow ([#1139](https://github.com/gohugo-ananke/ananke/issues/1139)) ([6dccba7](https://github.com/gohugo-ananke/ananke/commit/6dccba710b9b402b93f79bf2eda068bf56a111df))
+* **skills:** add the Hugo review workflow and records ([#1136](https://github.com/gohugo-ananke/ananke/issues/1136)) ([7b2fc44](https://github.com/gohugo-ananke/ananke/commit/7b2fc448d364148274fca542e79b81117f02dffc)), references [#1131](https://github.com/gohugo-ananke/ananke/issues/1131) [#1132](https://github.com/gohugo-ananke/ananke/issues/1132) [#1001](https://github.com/gohugo-ananke/ananke/issues/1001) [#1133](https://github.com/gohugo-ananke/ananke/issues/1133) [#1134](https://github.com/gohugo-ananke/ananke/issues/1134) [#1135](https://github.com/gohugo-ananke/ananke/issues/1135)
+* **workspace:** add compatibility repository ([#1137](https://github.com/gohugo-ananke/ananke/issues/1137)) ([7dae5d3](https://github.com/gohugo-ananke/ananke/commit/7dae5d39dab8d2fe67fc8e28a59efb897670f21c))
+
+### Ci
+
+* **deps:** configure Dependabot updates ([#1138](https://github.com/gohugo-ananke/ananke/issues/1138)) ([d6888db](https://github.com/gohugo-ananke/ananke/commit/d6888db0dcb913b593ddebeb4e3f358f15f7d0d2))
+* **hugo:** use standard Hugo binaries ([#1134](https://github.com/gohugo-ananke/ananke/issues/1134)) ([f1e09c8](https://github.com/gohugo-ananke/ananke/commit/f1e09c8ac83eb35b192132bd79906f4a1fc0c566))
+* **lint:** lint configuration files and Markdown in CI ([20c9d28](https://github.com/gohugo-ananke/ananke/commit/20c9d288bd5838e3f0a2b8a8d7cc615c0b93f08a)), closes [#1021](https://github.com/gohugo-ananke/ananke/issues/1021)
+* **release:** dispatch template updates after stable releases ([#1161](https://github.com/gohugo-ananke/ananke/issues/1161)) ([305005c](https://github.com/gohugo-ananke/ananke/commit/305005ce4138a58eda643e037e1d1a3d43d3ff95))
+
+### Docs
+
+* **contributing:** require a documentation decision for each pull request ([#1144](https://github.com/gohugo-ananke/ananke/issues/1144)) ([4f66465](https://github.com/gohugo-ananke/ananke/commit/4f66465480a7d26f8a381220a8cedcd3df9c5b97)), references [#84](https://github.com/gohugo-ananke/ananke/issues/84) [#93](https://github.com/gohugo-ananke/ananke/issues/93) [gohugo-ananke/documentation#85](https://github.com/gohugo-ananke/documentation/issues/85)
+* **images:** refresh theme catalogue screenshots ([#1147](https://github.com/gohugo-ananke/ananke/issues/1147)) ([d28d10d](https://github.com/gohugo-ananke/ananke/commit/d28d10dec59589add1f1ae48fc73e1608c409781))
+* point theme demo to GitHub Pages ([efc495b](https://github.com/gohugo-ananke/ananke/commit/efc495b4a8f9fceba8c4cdca188450c8f1bc12b7))
+* **skills:** ground release notes in candidate evidence ([#1135](https://github.com/gohugo-ananke/ananke/issues/1135)) ([f8fd508](https://github.com/gohugo-ananke/ananke/commit/f8fd5086e6329c357c6dd2f72e54354047db7aba))
+* **tests:** mark the testing epic issues as closed ([a4edb31](https://github.com/gohugo-ananke/ananke/commit/a4edb31d90790428fad1d3477c15c891b14c9d83)), references [#1004](https://github.com/gohugo-ananke/ananke/issues/1004) [#1014](https://github.com/gohugo-ananke/ananke/issues/1014)
+* update current documentation links to GitHub Pages ([9675ff2](https://github.com/gohugo-ananke/ananke/commit/9675ff2dc36a5448f31e918676c402f7fa5b8f4a))
+
+### Refactor
+
+* **layouts:** remove the unused terms template ([3a7d82e](https://github.com/gohugo-ananke/ananke/commit/3a7d82e938f1c0929a623e0a343afac8da64b360)), closes [#941](https://github.com/gohugo-ananke/ananke/issues/941)
+
+### Test
+
+* **visual:** update the mobile baselines for the footer copyright ([3a205d3](https://github.com/gohugo-ananke/ananke/commit/3a205d352136d4e80ae404b5a4bb38b00ef806fb)), references [#449](https://github.com/gohugo-ananke/ananke/issues/449)
+
 ## [2.23.0](https://github.com/gohugo-ananke/ananke/compare/v2.22.0...v2.23.0) (2026-11-21)
 
 ### Feat
