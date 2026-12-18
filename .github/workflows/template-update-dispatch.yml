@@ -1,0 +1,150 @@
+name: Dispatch template updates
+
+# Starts "Update Ananke release" in the starter templates after a stable
+# release. The daily cron in the templates stays as a backup.
+#
+# Needs the repository secret ANANKE_TEMPLATE_DISPATCH_TOKEN: a fine-grained
+# token for the two template repositories with "Actions: read and write".
+# The built-in GITHUB_TOKEN cannot start workflows in other repositories.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: template-update-dispatch
+  cancel-in-progress: false
+
+env:
+  GO_MODULE_PATH: github.com/gohugo-ananke/ananke/v2
+  TEMPLATE_WORKFLOW: ananke-release-update.yaml
+
+jobs:
+  resolve:
+    name: Resolve stable release tag
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      !github.event.release.prerelease
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+
+    steps:
+      - name: Resolve tag
+        id: tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -Eeuo pipefail
+
+          if [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
+            tag="$(
+              gh api "repos/${GITHUB_REPOSITORY}/releases/latest" \
+                --jq '.tag_name'
+            )"
+          else
+            tag="${RELEASE_TAG}"
+          fi
+
+          if [[ ! "${tag}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tag '${tag}' is not a stable release tag. Nothing to do."
+            exit 0
+          fi
+
+          echo "tag=${tag}" >> "${GITHUB_OUTPUT}"
+          echo "Stable release tag: ${tag}"
+
+  dispatch:
+    name: Dispatch ${{ matrix.repository }}
+    runs-on: ubuntu-latest
+    needs: resolve
+    if: needs.resolve.outputs.tag != ''
+    timeout-minutes: 45
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repository: gohugo-ananke/template-hugo-mod
+            wait-for-go-proxy: true
+          - repository: gohugo-ananke/template-git-submod
+            wait-for-go-proxy: false
+
+    steps:
+      - name: Wait for the Go module proxy
+        if: matrix.wait-for-go-proxy
+        shell: bash
+        env:
+          TAG: ${{ needs.resolve.outputs.tag }}
+        run: |
+          set -Eeuo pipefail
+
+          # `hugo mod get -u` only finds versions that proxy.golang.org lists.
+          # Requesting the version makes the proxy fetch it. Its list can stay
+          # stale for up to 30 minutes, so wait until it contains the tag.
+          base_url="https://proxy.golang.org/${GO_MODULE_PATH}/@v"
+          max_attempts=80
+
+          for ((attempt = 1; attempt <= max_attempts; attempt++)); do
+            curl --fail --silent --show-error --output /dev/null \
+              "${base_url}/${TAG}.info" || true
+
+            versions="$(
+              curl --fail --silent --show-error "${base_url}/list" || true
+            )"
+
+            if grep --quiet --line-regexp --fixed-strings "${TAG}" \
+              <<< "${versions}"; then
+              echo "proxy.golang.org lists ${TAG}."
+              exit 0
+            fi
+
+            echo "Attempt ${attempt}/${max_attempts}: ${TAG} not listed yet."
+            sleep 30
+          done
+
+          echo "::error::proxy.golang.org does not list ${TAG} after 40 minutes. The daily cron in the template repository will retry."
+          exit 1
+
+      - name: Enable and run the template workflow
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.ANANKE_TEMPLATE_DISPATCH_TOKEN }}
+          REPOSITORY: ${{ matrix.repository }}
+        run: |
+          set -Eeuo pipefail
+
+          if [[ -z "${GH_TOKEN:-}" ]]; then
+            echo "::error::Missing secret ANANKE_TEMPLATE_DISPATCH_TOKEN. It needs 'Actions: read and write' on ${REPOSITORY}."
+            exit 1
+          fi
+
+          # GitHub disables scheduled workflows after 60 days without repository
+          # activity. Enabling an enabled workflow changes nothing.
+          gh workflow enable "${TEMPLATE_WORKFLOW}" --repo "${REPOSITORY}"
+          gh workflow run "${TEMPLATE_WORKFLOW}" --repo "${REPOSITORY}" \
+            --ref main
+
+      - name: Write summary
+        shell: bash
+        env:
+          TAG: ${{ needs.resolve.outputs.tag }}
+          REPOSITORY: ${{ matrix.repository }}
+        run: |
+          set -Eeuo pipefail
+
+          workflow_url="https://github.com/${REPOSITORY}/actions/workflows/${TEMPLATE_WORKFLOW}"
+
+          {
+            echo "### ${REPOSITORY}"
+            echo
+            echo "- Ananke tag: \`${TAG}\`"
+            echo "- Started: [${TEMPLATE_WORKFLOW}](${workflow_url})"
+          } >> "${GITHUB_STEP_SUMMARY}"
