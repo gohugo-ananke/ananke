@@ -37,7 +37,7 @@ Draft reviewed against the current main branches on 20 November 2026: Ananke `8c
 * Documentation uses the theme navigation and a search component, with aliases for moved pages, responsive tables, and compact option references.
 * Local development explicitly selects the sibling theme through an environment replacement. Production and remote previews resolve their own revisions in temporary source trees.
 * Production resolves a stable release, prints the selected version, preserves source dependency files, supports `--expect-theme-version`, and builds Pagefind. Draft and production deployments are distinct.
-* The stable theme script requires main and supports dry runs. Existing automation deploys documentation main to Netlify and GitHub Pages.
+* The stable theme script requires main and supports dry runs. Existing automation deploys documentation main to GitHub Pages.
 
 ## Scratch-note disposition
 
