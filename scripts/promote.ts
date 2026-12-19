@@ -128,7 +128,7 @@ function githubRepository(remote: string): string {
 
 /**
  * Reads the check runs (GitHub Actions and apps) and the commit statuses
- * (for example Netlify) of a commit.
+ * (for example from deployment services) of a commit.
  */
 function readChecks(repository: string, sha: string): Check[] {
   const checkRuns = runOrFail("gh", [

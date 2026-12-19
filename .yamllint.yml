@@ -16,7 +16,6 @@ ignore: |
   .lighthouseci/
   .playwright-mcp/
   .wireit/
-  .github/workflows/update-netlify.yml
   .github/workflows/daily-audit.yml
   .github/workflows/codeql-analysis.yml
   .github/dependabot.yml

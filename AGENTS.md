@@ -15,4 +15,3 @@ Ananke is a Hugo theme distributed as `github.com/gohugo-ananke/ananke/v2` and a
 
 * Before development, validation, local previews, pull requests, or releases, read `.agents/references/development.md` and the relevant sections of `CONTRIBUTING.md`.
 * Before changing rendering, hooks, configuration behaviour, CSS processing, or social integrations, read `.agents/references/architecture.md`.
-* When working on Netlify configuration, features, or deployment, read `.agents/references/netlify.md`.
