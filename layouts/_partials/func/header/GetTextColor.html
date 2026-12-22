@@ -1,0 +1,18 @@
+{{- /*
+  Returns the colour class of the title and the description in the header, from
+  the `header_text_color` parameter, or the default of the calling component.
+
+  A header with a featured image only uses the value of the page (or a cascade).
+  The site value is meant for `background_color_class`, and would often be
+  unreadable on the dimmed image.
+
+  @param {page} page The current page.
+  @param {string} featured_image The featured image of the header, if any.
+  @param {string} default The class to use without a value.
+  @returns {string}
+*/ -}}
+{{- $color := .page.Params.header_text_color -}}
+{{- if not .featured_image -}}
+  {{- $color = .page.Param "header_text_color" -}}
+{{- end -}}
+{{- return ($color | compare.Default .default) -}}

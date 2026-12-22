@@ -6,17 +6,18 @@
   pages) renders a `div`.
 */ -}}
 {{- $context := . -}}
+{{- $color := partials.Include "func/header/GetTextColor.html" (collections.Dictionary "page" .page "featured_image" .featured_image "default" "white-80") -}}
 {{- with partials.Include "func/GetExplicitPageField.html" (dict "page" .page "field" "description") -}}
   {{- if compare.Eq $context.variant "page" -}}
-    <div class="fw1 f5 f3-l white-80 measure-wide-l center lh-copy mt3 mb4">
+    <div class="fw1 f5 f3-l {{ $color }} measure-wide-l center lh-copy mt3 mb4">
       {{ . }}
     </div>
   {{- else if $context.featured_image -}}
-    <h2 class="fw1 f5 f3-l white-80 measure-wide-l center mt3">
+    <h2 class="fw1 f5 f3-l {{ $color }} measure-wide-l center mt3">
       {{ . }}
     </h2>
   {{- else -}}
-    <h2 class="fw1 f5 f3-l white-80 measure-wide-l center lh-copy mt3 mb4">
+    <h2 class="fw1 f5 f3-l {{ $color }} measure-wide-l center lh-copy mt3 mb4">
       {{ . }}
     </h2>
   {{- end -}}
