@@ -10,7 +10,7 @@
       {{- $post_class = printf "page-%s" .ContentBaseName -}}
     {{- end -}}
 
-    <article class="{{ $post_class }} center cf pv5 ph3 ph4-ns mw7">
+    <article class="{{ $post_class }} center cf pv5 ph3 ph4-ns mw7{{ if .Params.toc }} flex-auto{{ end }}">
       <header>
         <h1 class="f1">
           {{ .Title }}
@@ -22,5 +22,10 @@
         {{- partials.Include "hook.html" (dict "hook" "content-after" "context" .) -}}
       </div>
     </article>
+    {{- if .Params.toc }}
+    <aside class="w-30-l ph3 ph4-ns pb5 pt6-l">
+      {{- partials.Include "table-of-contents.html" . -}}
+    </aside>
+    {{- end }}
   </div>
 {{ end }}

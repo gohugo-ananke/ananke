@@ -1,0 +1,3 @@
+title = "Page table of contents fixture"
+theme = "ananke"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
