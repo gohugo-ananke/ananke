@@ -1,0 +1,18 @@
+{{- /*
+  Visible content of a social link: the network's SVG icon, or the label as
+  text when the network has no icon or the icon file does not exist.
+
+  @param icon The name of the file in assets/ananke/socials/, without `.svg`.
+  @param label The fallback text.
+*/ -}}
+{{- $icon := false -}}
+{{- with .icon -}}
+  {{- $icon = resources.Get (fmt.Printf "ananke/socials/%s.svg" .) -}}
+{{- end -}}
+{{- with $icon -}}
+  <span class="icon">
+    {{ .Content | safe.HTML }}
+  </span>
+{{- else -}}
+  {{- .label -}}
+{{- end -}}

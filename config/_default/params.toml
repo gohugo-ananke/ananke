@@ -282,7 +282,6 @@ color = "#25d366"
 profile = false
 icon = "whatsapp" # font awesome brand icon name
 link = "whatsapp://send"
-linkintext = true
 [ananke.social.networks.whatsapp.particles]
 text = "description"
 

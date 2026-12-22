@@ -22,35 +22,29 @@
   <div id="sharing" class="mt3 ananke-socials">
     {{- range $networks -}}
       {{- $network := . -}}
-      {{- $setup := collections.Index $config.networks $network -}}
-      {{/* @todo lang.Translate $sharetext := lang.Translate (fmt.Printf "share_on_%s" $setup.slug) */}}
-      {{- $label := "" -}}
-      {{ with $config.share.sharetext -}}
-        {{- $label = fmt.Printf "Share on %s" $setup.label -}}
-      {{- end -}}
+      {{- $setup := collections.Index $config.networks $network | compare.Default collections.Dictionary -}}
       {{ if compare.Eq $setup.share "false" | compare.Default "true" -}}
         {{- continue -}}
         {{/* @todo notification into CLI that a network is configured but not supported */}}
       {{- end -}}
+      {{- if not $setup.link -}}
+        {{- fmt.Warnidf "ananke-social-share-link" "[ananke] The network %q has no share address, so its share link is not shown. Set params.ananke.social.networks.%s.link, or remove the network from params.ananke.social.share.networks." $network $network -}}
+        {{- continue -}}
+      {{- end -}}
+      {{/* @todo lang.Translate $sharetext := lang.Translate (fmt.Printf "share_on_%s" $setup.slug) */}}
+      {{- $label := $setup.label | compare.Default $network -}}
+      {{ with $config.share.sharetext -}}
+        {{- $label = fmt.Printf "Share on %s" $label -}}
+      {{- end -}}
       {{- $options := (dict "context" page "setup" $setup) }}
-      {{- $href := partials.Include "func/social/getShareLink.html" $options -}}
+      {{/* safe.URL: the scheme comes from the site configuration, for example whatsapp://. */}}
+      {{- $href := partials.Include "func/social/getShareLink.html" $options | safe.URL -}}
       <a href="{{ $href }}"
         class="ananke-social-link {{ $setup.slug }} no-underline"
         title="{{ $label }}" aria-label="{{ $label }}"
         target="_blank" rel="nofollow noopener noreferrer">
         {{ with $config.share.icons -}}
-          {{/* @todo add the following lines to a partial, reused collections.In social/follow.html */}}
-          {{- with $setup.icon -}}
-            {{- $icon := resources.Get (fmt.Printf "ananke/socials/%s.svg" .) -}}
-            {{- with $icon -}}
-              <span class="icon">
-                {{ .Content | safe.HTML }}
-                {{/* @todo indicator for missing or misconfigured icon */}}
-              </span>
-            {{- end -}}
-          {{- else -}}
-            {{- $label -}}
-          {{- end -}}
+          {{- partials.Include "social/icon.html" (dict "icon" $setup.icon "label" $label) -}}
         {{- else -}}
           {{- $label -}}
         {{- end -}}
