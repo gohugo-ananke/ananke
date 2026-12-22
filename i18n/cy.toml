@@ -1,4 +1,10 @@
 # cy.toml — Welsh i18n translations for Ananke theme
+[more]
+other = "Mwy"
+
+[allTitle]
+other = "Pob {{.Title }}"
+
 [readMore]
 other = "Darllen mwy"
 

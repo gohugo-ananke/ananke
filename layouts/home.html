@@ -46,6 +46,16 @@
               </a>
             </h2>
           {{ end }}
+          {{/* One link to each main section that has posts. mainSections can be a string. */}}
+          <p>
+            {{- range (compare.Conditional (reflect.IsSlice $mainSections) $mainSections (collections.Slice $mainSections)) -}}
+              {{- with $.Site.GetPage (fmt.Printf "/%s" .) -}}
+                {{- if and .IsSection (collections.Where $section "Section" .Section) }}
+                  <a href="{{ .RelPermalink }}" class="ananke-all-posts link dib f6 ph3 pv2 mb2 br3 bg-mid-gray white dim {{ compare.Conditional (compare.Eq $.Site.Language.Direction "rtl") "ml2" "mr2" }}">{{ lang.Translate "allTitle" . }}</a>
+                {{- end -}}
+              {{- end -}}
+            {{- end }}
+          </p>
         </section>
       {{ end }}
 
