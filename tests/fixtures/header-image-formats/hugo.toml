@@ -1,0 +1,3 @@
+title = "Header image formats fixture"
+theme = "ananke"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
