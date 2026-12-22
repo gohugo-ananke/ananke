@@ -15,12 +15,8 @@
     {{ else }}
       <meta name="robots" content="noindex, nofollow">
     {{ end }}
-    {{ with .Params.author | compare.Default .Site.Params.author }}
-      {{- $author := . -}}
-      {{- if reflect.IsSlice . -}}
-        {{- $author = collections.Delimit . ", " | transform.Plainify -}}
-      {{- end -}}
-      <meta name="author" content="{{ $author }}">
+    {{ with partials.Include "func/GetAuthors.html" . }}
+      <meta name="author" content="{{ . | transform.Plainify | transform.HTMLUnescape }}">
     {{ end }}
 
     {{ partials.Include "site-style.html" . }}

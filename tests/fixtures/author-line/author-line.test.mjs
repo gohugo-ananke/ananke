@@ -26,6 +26,11 @@ const cases = [
     links: 1,
   },
   {
+    label: "special characters",
+    page: "Smith & **Sons** Ltd",
+    text: "By Smith & Sons Ltd",
+  },
+  {
     label: "the site default",
     site: "Site Author",
     text: "By Site Author",
@@ -69,6 +74,14 @@ for (const { label, language = "en", site, page, text, links = 0 } of cases) {
         `+++\n${TOML.stringify({ title: "Example", ...(page ? { author: page } : {}) })}+++\nText.\n`,
       );
       const output = buildFixtureSite({ source });
+      const $page = load(
+        readFileSync(join(output, "posts/example/index.html"), "utf8"),
+      );
+      // The metadata holds the same names as plain text, without the word.
+      assert.equal(
+        $page('meta[name="author"]').attr("content"),
+        text?.replace(/^(By|Von|Door) /, ""),
+      );
       // The home page shows recent posts as image cards.
       for (const [file, selector] of [
         ["posts/example/index.html", "article header p.tracked"],
