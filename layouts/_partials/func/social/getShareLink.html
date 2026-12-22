@@ -1,23 +1,44 @@
+{{- /*
+  getShareLink
+
+  Returns the share address of a page for one network. Each key in the
+  network's `particles` becomes a query parameter. Its value selects the
+  content: `permalink`, `title`, `description` (the summary), or `image`.
+  A parameter without content is omitted. The key `params` is added as it is.
+
+  @param context The page to share.
+  @param setup The network definition from `ananke.social.networks.<slug>`.
+  @return string The share address.
+*/ -}}
 {{- $context := .context -}}
 {{- $setup := .setup -}}
-{{- $separator := "&" -}}
-{{- $title := $context.Title | transform.HTMLEscape -}}
-{{- $description := $context.Summary | transform.Plainify | transform.HTMLEscape -}}
-{{- $permalink := $context.Permalink | transform.HTMLEscape -}}
-{{- with $setup.separator -}}
-  {{- $separator = . -}}
+{{- $separator := $setup.separator | compare.Default "&" -}}
+
+{{- /* The featured image, or the site's first default image, as a complete address. */ -}}
+{{- $image := partials.Include "func/GetFeaturedImage.html" $context -}}
+{{- if not $image -}}
+  {{- range collections.First 1 (site.Params.images | compare.Default collections.Slice) -}}
+    {{- $image = strings.TrimPrefix "/" . -}}
+  {{- end -}}
 {{- end -}}
-{{- $link := fmt.Printf "%s%s" $setup.link "?" -}}
+
+{{- /* Plain text only: Querify does the encoding. */ -}}
+{{- $values := dict
+  "permalink" $context.Permalink
+  "title" $context.Title
+  "description" ($context.Summary | transform.Plainify | transform.HTMLUnescape | strings.TrimSpace)
+  "image" (compare.Conditional (ne $image "") ($image | urls.AbsURL) "")
+-}}
+
+{{- $link := fmt.Printf "%s?" $setup.link -}}
 {{- range $key, $value := $setup.particles -}}
   {{- if compare.Eq $key "params" -}}
     {{- $link = fmt.Printf "%s%s%s" $link $separator $value -}}
   {{- else -}}
-    {{- if compare.Eq $value "description" -}}
-      {{- $link = fmt.Printf "%s%s%s" $link $separator (collections.Querify $key $description) -}}
-    {{- else if compare.Eq $value "title" -}}
-      {{- $link = fmt.Printf "%s%s%s" $link $separator (collections.Querify $key $title) -}}
-    {{- else if compare.Eq $value "permalink" -}}
-      {{- $link = fmt.Printf "%s%s%s" $link $separator (collections.Querify $key $permalink) -}}
+    {{- with collections.Index $values $value -}}
+      {{- /* Mail programs do not read "+" as a space. A literal plus is already %2B. */ -}}
+      {{- $query := strings.Replace (collections.Querify $key .) "+" "%20" -}}
+      {{- $link = fmt.Printf "%s%s%s" $link $separator $query -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

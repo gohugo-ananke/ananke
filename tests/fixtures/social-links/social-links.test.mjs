@@ -21,7 +21,7 @@ const slugs = (filter) =>
   networks.filter(([, setup]) => filter(setup)).map(([slug]) => slug);
 
 /** Build a site with the given `params.ananke.social` table. */
-function render(social, expectedWarnings = [], files = {}) {
+function render(social, expectedWarnings = [], files = {}, params = {}) {
   const source = mkdtempSync(join(tmpdir(), "ananke-social-links-"));
   try {
     mkdirSync(join(source, "content/posts"), { recursive: true });
@@ -30,7 +30,7 @@ function render(social, expectedWarnings = [], files = {}) {
       TOML.stringify({
         theme: "ananke",
         title: "Social fixture",
-        params: { ananke: { social } },
+        params: { ...params, ananke: { social } },
       }),
     );
     writeFileSync(
@@ -175,4 +175,75 @@ test("a missing icon file falls back to the network label (#1142)", () => {
   });
   assert.equal($("footer a.facebook").text().trim(), "Facebook");
   assert.equal($("#sharing a.facebook").text().trim(), "Share on Facebook");
+});
+
+/** The query parameters of one share link on a page with this front matter. */
+function shareQuery(network, frontMatter, body, files = {}, params = {}) {
+  const page = `+++\n${frontMatter}\n+++\n${body}\n`;
+  const $ = render(
+    { share: { networks: [network] } },
+    [],
+    { "content/posts/example.md": page, ...files },
+    params,
+  );
+  const href = $("#sharing a").attr("href");
+  return { href, query: new URL(href).searchParams };
+}
+const image = "<svg xmlns='http://www.w3.org/2000/svg'/>";
+const site = "http://localhost:4321";
+
+test("Pinterest shares the title and the featured image (#812)", () => {
+  const { query } = shareQuery(
+    "pinterest",
+    'title = "Example"\nfeatured_image = "/images/hero.svg"',
+    "A long summary.",
+    { "static/images/hero.svg": image },
+  );
+  assert.equal(query.get("description"), "Example");
+  assert.equal(query.get("media"), `${site}/images/hero.svg`);
+  assert.equal(query.get("url"), `${site}/posts/example/`);
+});
+
+test("Pinterest shares a processed asset image with a complete address (#812)", () => {
+  const { query } = shareQuery(
+    "pinterest",
+    'title = "Example"\nfeatured_image = "images/hero.svg"',
+    "Text.",
+    { "assets/images/hero.svg": image },
+  );
+  assert.equal(query.get("media"), `${site}/images/hero.svg`);
+});
+
+test("Pinterest omits the image when the page has none (#812)", () => {
+  const { query } = shareQuery("pinterest", 'title = "Example"', "Text.");
+  assert.equal(query.has("media"), false);
+  assert.equal(query.get("description"), "Example");
+});
+
+test("Pinterest uses the site's default image as a fallback (#812)", () => {
+  const { query } = shareQuery(
+    "pinterest",
+    'title = "Example"',
+    "Text.",
+    {},
+    { images: ["/images/default.png"] },
+  );
+  assert.equal(query.get("media"), `${site}/images/default.png`);
+});
+
+test("share links encode special characters once (#812)", () => {
+  const title = 'Fish & \\"Chips\\" <1+1> 100% #é';
+  const { href, query } = shareQuery(
+    "linkedin",
+    `title = "${title}"`,
+    "It's *R&D* &lt;here&gt;.",
+  );
+  assert.equal(query.get("title"), 'Fish & "Chips" <1+1> 100% #é');
+  assert.equal(query.get("summary").trim(), "It’s R&D <here>.");
+  assert.doesNotMatch(href, /\+/);
+});
+
+test("email subjects use %20 for spaces (#812)", () => {
+  const { href } = shareQuery("email", 'title = "Two words"', "Text.");
+  assert.match(href, /subject=Two%20words$/);
 });
