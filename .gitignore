@@ -16,6 +16,7 @@ todo*.md
 
 # Local posting credentials
 /.env
+/.posthaste/
 
 # Generated test reports (visual baselines are tracked separately).
 /tests/.playwright/
