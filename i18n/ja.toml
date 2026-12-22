@@ -10,6 +10,9 @@ other = "最近の {{.Title }}"
 [readMore]
 other = "もっと読む"
 
+[by]
+other = "著者"
+
 [whatsInThis]
 other = "この記事の概要"
 

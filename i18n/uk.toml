@@ -10,6 +10,9 @@ other = "Нещодавні {{.Title }}"
 [readMore]
 other = "читати далі"
 
+[by]
+other = "Автор"
+
 [whatsInThis]
 other = "Зміст {{ .Type }}"
 

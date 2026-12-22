@@ -1,0 +1,19 @@
+{{- /*
+  GetAuthors
+
+  Returns the author names of a page for display: Markdown is rendered, and a
+  list is joined with commas. `author` in front matter takes priority over the
+  site's `params.author`.
+
+  @param . The page context.
+  @return template.HTML The names, or an empty string without an author.
+*/ -}}
+{{- $names := "" -}}
+{{- with .Params.author | compare.Default site.Params.author -}}
+  {{- $names = . -}}
+  {{- if reflect.IsSlice . -}}
+    {{- $names = collections.Delimit . ", " -}}
+  {{- end -}}
+  {{- $names = $names | transform.Markdownify -}}
+{{- end -}}
+{{- return $names -}}

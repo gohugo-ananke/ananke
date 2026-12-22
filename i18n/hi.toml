@@ -10,6 +10,9 @@ other = "हाल में {{.Title }}"
 [readMore]
 other = "और पढ़ें"
 
+[by]
+other = "लेखक"
+
 [whatsInThis]
 other = "इस में क्या है {{ .Type }}"
 

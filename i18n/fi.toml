@@ -10,6 +10,9 @@ other = "Viimeisimmät kirjoitukset"
 [readMore]
 other = "lue lisää"
 
+[by]
+other = "Kirjoittaja"
+
 [whatsInThis]
 other = "Sisältö"
 
