@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.25.0](https://github.com/gohugo-ananke/ananke/compare/v2.24.1...v2.25.0) (2026-12-22)
+
+### Feat
+
+* **header:** add a setting for the header text colour ([#1181](https://github.com/gohugo-ananke/ananke/issues/1181)) ([5a8374e](https://github.com/gohugo-ananke/ananke/commit/5a8374e7a5ad3311ad5f316615a23bb50cc78ebb)), closes [#1079](https://github.com/gohugo-ananke/ananke/issues/1079)
+* **images:** add responsive AVIF header images ([#1180](https://github.com/gohugo-ananke/ananke/issues/1180)) ([53380bd](https://github.com/gohugo-ananke/ananke/commit/53380bd3478db00c77b6bcf911f1580f9406f9fc)), closes [#1131](https://github.com/gohugo-ananke/ananke/issues/1131) [#1027](https://github.com/gohugo-ananke/ananke/issues/1027)
+* **layouts:** show the table of contents on normal pages ([#1183](https://github.com/gohugo-ananke/ananke/issues/1183)) ([ee55f5b](https://github.com/gohugo-ananke/ananke/commit/ee55f5bb085c34d8b4da35bfa04861556a073cb7)), closes [#446](https://github.com/gohugo-ananke/ananke/issues/446)
+
+### Fix
+
+* **config:** ship defaults for custom CSS and page options ([#1171](https://github.com/gohugo-ananke/ananke/issues/1171)) ([813e6e5](https://github.com/gohugo-ananke/ananke/commit/813e6e5c2792b3a094e7ebd21289ef978b5bfd03)), closes [#1024](https://github.com/gohugo-ananke/ananke/issues/1024)
+* **hooks:** list the hooks of the whole build once ([#1179](https://github.com/gohugo-ananke/ananke/issues/1179)) ([b3ba1e8](https://github.com/gohugo-ananke/ananke/commit/b3ba1e89cb3025190c3abc0c9f44adc74027b8bd)), closes [#965](https://github.com/gohugo-ananke/ananke/issues/965)
+* **layouts:** bring back the links to all posts on the homepage ([#1178](https://github.com/gohugo-ananke/ananke/issues/1178)) ([0efc7f4](https://github.com/gohugo-ananke/ananke/commit/0efc7f4d249ee16ef3f307688320aebf772889b8)), closes [#833](https://github.com/gohugo-ananke/ananke/issues/833)
+* **layouts:** keep the footer at the bottom of short pages ([#1182](https://github.com/gohugo-ananke/ananke/issues/1182)) ([16bb665](https://github.com/gohugo-ananke/ananke/commit/16bb66581336452aeb9fb1a22398ad463bcdcd80)), closes [#502](https://github.com/gohugo-ananke/ananke/issues/502)
+* **layouts:** show the same author line on single pages and image cards ([#1175](https://github.com/gohugo-ananke/ananke/issues/1175)) ([ed2517c](https://github.com/gohugo-ananke/ananke/commit/ed2517c634d34008d92d20a4fbd64cbacbcb6bd0)), closes [#1143](https://github.com/gohugo-ananke/ananke/issues/1143)
+* **social:** remove the LinkedIn icon again ([#1177](https://github.com/gohugo-ananke/ananke/issues/1177)) ([eb43401](https://github.com/gohugo-ananke/ananke/commit/eb43401790aee87a20d4bb24b80ce48ea74361b7)), references [#1056](https://github.com/gohugo-ananke/ananke/issues/1056)
+* **social:** respect disable_share in site configuration and front matter ([#1172](https://github.com/gohugo-ananke/ananke/issues/1172)) ([6f73b71](https://github.com/gohugo-ananke/ananke/commit/6f73b71a84ee241679b5b0089b801eb503f18517)), closes [#1140](https://github.com/gohugo-ananke/ananke/issues/1140)
+* **social:** restore missing icons and skip links without an address ([#1173](https://github.com/gohugo-ananke/ananke/issues/1173)) ([7624b1e](https://github.com/gohugo-ananke/ananke/commit/7624b1ed50dbcecc746ed710f036500f30819829)), closes [#1142](https://github.com/gohugo-ananke/ananke/issues/1142)
+* **social:** share the title and featured image on Pinterest ([#1174](https://github.com/gohugo-ananke/ananke/issues/1174)) ([feeb82b](https://github.com/gohugo-ananke/ananke/commit/feeb82be12f8e7d325e6b64821d65e3e6d635907)), closes [#812](https://github.com/gohugo-ananke/ananke/issues/812)
+* **social:** use icon_path and remove the unused new_window_icon ([#1176](https://github.com/gohugo-ananke/ananke/issues/1176)) ([1153e3d](https://github.com/gohugo-ananke/ananke/commit/1153e3d71b8543b6a52fd199b5dec79cf846dc25)), closes [#1141](https://github.com/gohugo-ananke/ananke/issues/1141)
+
 ## [2.24.1](https://github.com/gohugo-ananke/ananke/compare/v2.24.0...v2.24.1) (2026-12-22)
 
 ### Fix
