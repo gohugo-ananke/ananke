@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.24.1](https://github.com/gohugo-ananke/ananke/compare/v2.24.0...v2.24.1) (2026-12-22)
+
+### Fix
+
+* **i18n:** add the missing language switcher heading ([#1169](https://github.com/gohugo-ananke/ananke/issues/1169)) ([35cf6fe](https://github.com/gohugo-ananke/ananke/commit/35cf6fe1b196bf528be788f0c58ff5c187dab824)), references [#1167](https://github.com/gohugo-ananke/ananke/issues/1167) [#1168](https://github.com/gohugo-ananke/ananke/issues/1168)
+
+### Chore
+
+* **netlify:** remove the Netlify integration ([#1166](https://github.com/gohugo-ananke/ananke/issues/1166)) ([d2baa28](https://github.com/gohugo-ananke/ananke/commit/d2baa285a9e194a2c0429a3d54a2ce19e570aec6))
+* **release:** promote development to main with a fast-forward push ([#1165](https://github.com/gohugo-ananke/ananke/issues/1165)) ([bfb3b25](https://github.com/gohugo-ananke/ananke/commit/bfb3b2566d5b7dea9bd286072f6eb0a7ea0c1399)), references [#1162](https://github.com/gohugo-ananke/ananke/issues/1162) [#1164](https://github.com/gohugo-ananke/ananke/issues/1164)
+
+### Docs
+
+* **contributing:** add the template dispatch token renewal guide ([#1164](https://github.com/gohugo-ananke/ananke/issues/1164)) ([4e1d0a8](https://github.com/gohugo-ananke/ananke/commit/4e1d0a818db3c92fad25a58e018c9d7b09e6364f)), references [#1161](https://github.com/gohugo-ananke/ananke/issues/1161)
+
 ## [2.24.0](https://github.com/gohugo-ananke/ananke/compare/v2.23.0...v2.24.0) (2026-12-18)
 
 ### Feat
