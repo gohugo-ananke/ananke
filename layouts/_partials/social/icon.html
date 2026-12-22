@@ -2,12 +2,28 @@
   Visible content of a social link: the network's SVG icon, or the label as
   text when the network has no icon or the icon file does not exist.
 
-  @param icon The name of the file in assets/ananke/socials/, without `.svg`.
+  `ananke.social.icon_path` sets the location of the icons in assets/. Icons
+  that do not exist there come from the theme folder ananke/socials/.
+
+  @param icon The file name of the icon, without `.svg`.
   @param label The fallback text.
 */ -}}
 {{- $icon := false -}}
+{{- $paths := collections.Slice "ananke/socials/%s.svg" -}}
+{{- with site.Params.ananke.social.icon_path -}}
+  {{- if strings.Contains . "%s" -}}
+    {{- $paths = collections.Slice . | collections.Append $paths -}}
+  {{- else -}}
+    {{- fmt.Warnidf "ananke-social-icon-path" "[ananke] params.ananke.social.icon_path is %q, but it needs \"%%s\" in place of the icon name, for example \"brand/%%s.svg\". Using the theme icons." . -}}
+  {{- end -}}
+{{- end -}}
 {{- with .icon -}}
-  {{- $icon = resources.Get (fmt.Printf "ananke/socials/%s.svg" .) -}}
+  {{- $name := . -}}
+  {{- range $paths -}}
+    {{- if not $icon -}}
+      {{- $icon = resources.Get (fmt.Printf . $name) -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 {{- with $icon -}}
   <span class="icon">

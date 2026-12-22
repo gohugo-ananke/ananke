@@ -33,6 +33,14 @@ const cases = [
       '[params]\ncustom_css = ["deprecated.css"]\n[params.ananke]\ncustom_css = ["current.css"]',
     rules: ["current"],
   },
+  {
+    label: "a missing stylesheet partial is skipped with its correct path",
+    params: '[params.ananke]\ncustom_css = ["missing.html"]',
+    rules: [],
+    expectedWarnings: [
+      '[ananke] Stylesheet partial "missing.html" was skipped because layouts/_partials/missing.html does not exist.',
+    ],
+  },
 ];
 
 for (const { label, params = "", rules, expectedWarnings = [] } of cases) {

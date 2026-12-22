@@ -367,7 +367,7 @@ The contact shortcode uses a sans-serif black form, bold small labels, light-gra
 
 ### Social links
 
-Social links use inline SVG icons at `32px` by `32px`, inheriting `currentColor`. The base color is neutral gray; network-specific hover colors are generated from configuration when follow networks are enabled. The new-window icon appears only on hover via opacity.
+Social links use inline SVG icons at `32px` by `32px`, inheriting `currentColor`. The base color is neutral gray; network-specific hover colors are generated from configuration when follow networks are enabled.
 
 ### Code blocks
 
