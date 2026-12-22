@@ -289,7 +289,7 @@ Ananke uses Tachyons spacing, width, flexbox, and breakpoint suffixes as its lay
 
 ### Global shell
 
-* Base layout: `<body class="ma0 avenir bg-near-white ...">`, a header block, `<main class="pb7">`, and a footer.
+* Base layout: `<body class="ma0 flex flex-column min-vh-100 avenir bg-near-white ...">`, a header block, `<main class="pb7 flex-grow-1">`, and a footer. `main` takes the free height, so the footer is at the bottom of the window on short pages.
 * The body receives state classes such as `production`, `development`, `is-page`, `is-section`, and `page-{content-base-name}` for targeted overrides.
 * Main content leaves a large bottom padding (`pb7`) so pages breathe above the footer.
 

@@ -54,8 +54,12 @@
 
   {{- $environment := hugo.Environment | default "production" -}}
 
-  {{/* Generate dynamic classes for the body tag */}}
-  {{- $body_classes := slice "ma0" ($.Param "body_classes" | default "avenir bg-near-white") $environment -}}
+  {{/*
+    Generate dynamic classes for the body tag. The body is a column with at least
+    the height of the window. `main` takes the free space, which keeps the footer
+    at the bottom of short pages.
+  */}}
+  {{- $body_classes := slice "ma0 flex flex-column min-vh-100" ($.Param "body_classes" | default "avenir bg-near-white") $environment -}}
   {{- $body_classes = $body_classes | append (printf "is-%s" .Kind) -}}
 
   {{- if .IsPage -}}
@@ -73,7 +77,7 @@
     {{/* @deprecated 2.21.0 remove in 3.0.0: include site-header.html directly (see #1120) */ -}}
     {{ block "header" . }}{{ partials.Include "func/header/IncludeChecked.html" (collections.Dictionary "name" "site-header.html" "page" .) }}{{ end }}
     {{- partials.Include "hook.html" (dict "hook" "header-after" "context" .) -}}
-    <main class="pb7" role="main">
+    <main class="pb7 flex-grow-1" role="main">
       {{- partials.Include "hook.html" (dict "hook" "main-before" "context" .) -}}
       {{ block "main" . }}{{ end }}
       {{- partials.Include "hook.html" (dict "hook" "main-after" "context" .) -}}

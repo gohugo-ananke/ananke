@@ -25,6 +25,14 @@
   color: #001b44;
 }
 
+/* The body is a flex column (see layouts/baseof.html), where blocks with
+ * automatic margins shrink to their content. Keep the normal width for hook
+ * output such as `<div class="mw7 center">`. Without specificity, any width
+ * class still wins. */
+:where(body > .center) {
+  width: 100%;
+}
+
 /* ------------------------------------------------------------------ *
  * Hyphenation utility (Tachyons has none)
  *
