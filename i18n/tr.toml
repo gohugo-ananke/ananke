@@ -39,3 +39,6 @@ other = "{{ .Name }} sayfa"
 
 [menuToggle]
 other = "Menü"
+
+[translations]
+other = "Çeviriler"

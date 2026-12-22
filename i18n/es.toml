@@ -50,3 +50,6 @@ other = "{{ .Name }} pagina"
 
 [menuToggle]
 other = "Menú"
+
+[translations]
+other = "Traducciones"

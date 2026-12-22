@@ -50,3 +50,6 @@ other = "עמוד {{ .Name }}"
 
 [menuToggle]
 other = "תפריט"
+
+[translations]
+other = "תרגומים"

@@ -39,3 +39,6 @@ other = "{{ .Name }} 页"
 
 [menuToggle]
 other = "菜单"
+
+[translations]
+other = "翻译"

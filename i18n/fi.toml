@@ -47,3 +47,6 @@ other = "{{ .Name }} sivu"
 
 [menuToggle]
 other = "Valikko"
+
+[translations]
+other = "Käännökset"

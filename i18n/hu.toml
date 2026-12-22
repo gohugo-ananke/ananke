@@ -39,3 +39,6 @@ other = "{{ .Name }} oldal"
 
 [menuToggle]
 other = "Menü"
+
+[translations]
+other = "Fordítások"

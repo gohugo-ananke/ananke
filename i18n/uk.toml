@@ -39,3 +39,6 @@ other = "{{ .Name }} сторінки"
 
 [menuToggle]
 other = "Меню"
+
+[translations]
+other = "Переклади"
