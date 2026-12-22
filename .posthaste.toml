@@ -5,3 +5,6 @@ default_networks = ["mastodon"]
 
 [paths]
 posted_log = "scratch/posthaste/posted.jsonl"
+
+[credentials]
+use_global = false
