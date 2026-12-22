@@ -39,3 +39,6 @@ other = "{{ .Name }} sida"
 
 [menuToggle]
 other = "Meny"
+
+[translations]
+other = "Översättningar"

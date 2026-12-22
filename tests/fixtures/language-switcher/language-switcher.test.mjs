@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -23,4 +23,28 @@ test("language switcher shows configured labels with language attributes (#707)"
     { text: "Deutsch", lang: "de-DE", hreflang: "de-DE", href: "/de/page/" },
     { text: "fr", lang: "fr-FR", hreflang: "fr-FR", href: "/fr/page/" },
   ]);
+});
+
+test("language switcher heading is translated (#1167, #1168)", () => {
+  const output = buildFixtureSite({ source });
+  for (const [page, heading] of [
+    ["page/index.html", "Translations"],
+    ["de/page/index.html", "Übersetzungen"],
+    ["fr/page/index.html", "Traductions"],
+  ]) {
+    const $ = load(readFileSync(join(output, page), "utf8"));
+    const list = $("header ul:has(a[hreflang])");
+    assert.equal(list.prev("h4").text().trim(), heading, page);
+  }
+});
+
+test("every language file defines the language switcher heading", () => {
+  const directory = join(source, "../../../i18n");
+  for (const file of readdirSync(directory)) {
+    assert.match(
+      readFileSync(join(directory, file), "utf8"),
+      /^\[translations\]\nother = ".+"$/m,
+      file,
+    );
+  }
 });

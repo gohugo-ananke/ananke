@@ -50,3 +50,6 @@ other = "{{ .Name }} stránka"
 
 [menuToggle]
 other = "Menu"
+
+[translations]
+other = "Překlady"

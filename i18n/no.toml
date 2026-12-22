@@ -42,3 +42,6 @@ other = "{{ .Name }} side"
 
 [menuToggle]
 other = "Meny"
+
+[translations]
+other = "Oversettelser"

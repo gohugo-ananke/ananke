@@ -47,3 +47,6 @@ other = "{{ .Count }} paraules"
 
 [menuToggle]
 other = "Menú"
+
+[translations]
+other = "Traduccions"

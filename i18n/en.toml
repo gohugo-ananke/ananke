@@ -62,3 +62,6 @@ other = "Menu"
 
 [menuOverview]
 other = "Overview"
+
+[translations]
+other = "Translations"
