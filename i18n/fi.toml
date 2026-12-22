@@ -2,7 +2,7 @@
 other = "Lisää"
 
 [allTitle]
-other = "Kaikki kirjoitukset"
+other = "Kaikki {{.Title }}"
 
 [recentTitle]
 other = "Viimeisimmät kirjoitukset" 
