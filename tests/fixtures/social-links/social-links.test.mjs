@@ -247,3 +247,30 @@ test("email subjects use %20 for spaces (#812)", () => {
   const { href } = shareQuery("email", 'title = "Two words"', "Text.");
   assert.match(href, /subject=Two%20words$/);
 });
+
+const icon = (name) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" class="fixture-${name}"><path d="M0 0"/></svg>`;
+
+test("icon_path selects the site's own icon folder (#1141)", () => {
+  const $ = render(
+    {
+      icon_path: "brand/%s.svg",
+      share: { networks: ["facebook", "reddit"] },
+      follow: { networks: ["facebook"] },
+      facebook: { username: "jdoe" },
+    },
+    [],
+    { "assets/brand/facebook.svg": icon("own") },
+  );
+  assert.equal($("#sharing a.facebook svg.fixture-own").length, 1);
+  assert.equal($("footer a.facebook svg.fixture-own").length, 1);
+  // An icon that the folder does not contain comes from the theme.
+  assert.equal($("#sharing a.reddit svg title").text(), "Reddit");
+});
+
+test("an icon_path without a placeholder is ignored with a warning (#1141)", () => {
+  const $ = render({ icon_path: "brand/", share: { networks: ["facebook"] } }, [
+    '[ananke] params.ananke.social.icon_path is "brand/", but it needs "%s" in place of the icon name, for example "brand/%s.svg". Using the theme icons.',
+  ]);
+  assert.equal($("#sharing a.facebook svg title").text(), "Facebook");
+});
