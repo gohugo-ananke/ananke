@@ -25,6 +25,18 @@ params:
     tests:
       - "tests/e2e/copy-button.spec.ts"
       - "tests/fixtures/copy-code/copy-code.test.mjs"
+  ananke.custom_css:
+    docs: "/configuration/reference/#general-options"
+    tests: ["tests/fixtures/custom-css/custom-css.test.mjs"]
+  ananke.pages.show_date:
+    docs: "/configuration/reference/#dates-section-titles-and-list-cards"
+    tests: ["tests/fixtures/date-settings/date-settings.test.mjs"]
+  ananke.pages.show_section_title:
+    docs: "/configuration/reference/#dates-section-titles-and-list-cards"
+    tests: ["tests/fixtures/list-cards/list-cards.test.mjs"]
+  ananke.pages.show_list_images:
+    docs: "/configuration/reference/#dates-section-titles-and-list-cards"
+    tests: ["tests/fixtures/list-cards/list-cards.test.mjs"]
   ananke.navigation.submenu_mode:
     docs: "/configuration/reference/#header-and-navigation"
     tests: ["tests/e2e/navigation-modes.spec.ts"]
