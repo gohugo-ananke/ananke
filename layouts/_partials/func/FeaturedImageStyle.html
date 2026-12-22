@@ -1,11 +1,12 @@
 {{/* Return a background style shared by home, list, and individual-page headers.
-     Static URLs and unsupported image formats retain their original URL. */}}
+     Static URLs and formats that Hugo cannot process retain their original URL. */}}
 {{ $url := partials.Include "func/GetFeaturedImage.html" . }}
 {{ $page := . }}
 {{ $stylesheet := "" }}
 {{ $style := printf "background-image: url('%s');" $url }}
 {{ with partials.Include "func/GetFeaturedImageResource.html" . }}
-  {{ if in (slice "jpeg" "png" "webp" "tiff" "bmp" "gif") .MediaType.SubType }}
+  {{/* Hugo decides by format and version, for example AVIF only since v0.162.0. */}}
+  {{ if reflect.IsImageResourceProcessable . }}
     {{ $image := . }}
     {{ $widths := ($page.Param "ananke.responsive_image_widths") | default (slice 480 960 1440 1920) }}
     {{ $candidates := slice }}
