@@ -1,11 +1,16 @@
 {{- $context := . -}}
-{{- $disabled := $context.Params.disable_share | compare.Default "false" -}}
 {{- $config := site.Params.ananke.social -}}
-{{- with $config.share.disable_share -}}
-  {{- $disabled := . -}}
+{{/*
+  Front matter (including cascade) takes priority over the site setting. Test for
+  the page key, because `default` would ignore a page value of `false`.
+*/}}
+{{- $disabled := $config.share.disable_share -}}
+{{- if collections.IsSet $context.Params "disable_share" -}}
+  {{- $disabled = $context.Params.disable_share -}}
 {{- end -}}
 
-{{- if compare.Eq "false" $disabled -}}
+{{/* The string "false" stays supported for existing content. */}}
+{{- if or (not $disabled) (compare.Eq $disabled "false") -}}
 
   {{- $title := $context.Title -}}
   {{- $url := fmt.Printf "%s" $context.Permalink | urls.AbsLangURL -}}
@@ -53,4 +58,4 @@
     {{- end -}}
   </div>
 
-{{- end -}} {{/* if compare.Eq "true" $disabled */}}
+{{- end -}} {{/* share links not disabled */}}

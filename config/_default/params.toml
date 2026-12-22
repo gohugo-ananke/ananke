@@ -79,6 +79,7 @@ new_window_icon = false # show a little "opens in new window" icon next to the l
 [ananke.social.share]
 icons = true # show icons for each share link
 sharetext = true # show the share text
+disable_share = false # hide all share links; `disable_share` in front matter overrides this
 # add networks to this list in your local config to enable them, remove them to disable them.
 # networks = [
 #   "email",
