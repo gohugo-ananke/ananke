@@ -1,0 +1,25 @@
+{{- /*
+  getFollowLink
+
+  Returns the address of a follow link: `profilelink`, or the network's
+  `profile` address with `username` in place of `%s`.
+
+  @param setup The network definition from `ananke.social.networks.<slug>`.
+  @param profile The site's profile from `ananke.social.<slug>`.
+  @return string The address, or an empty string when it cannot be built.
+*/ -}}
+{{- $link := "" -}}
+{{- with .profile.profilelink -}}
+  {{- $link = . -}}
+{{- else -}}
+  {{- $username := .profile.username -}}
+  {{- with .setup.profile -}}
+    {{- if not (strings.Contains . "%s") -}}
+      {{- $link = . -}}
+    {{- else if $username -}}
+      {{- /* fmt.Print: a numeric user ID is an integer in the configuration. */ -}}
+      {{- $link = fmt.Printf . (fmt.Print $username) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $link -}}

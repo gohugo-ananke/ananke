@@ -36,7 +36,7 @@ Apply updates to changed local files:
 node src/scripts/update-social-icons.ts --apply
 ```
 
-Apply updates and delete local files that are not present upstream:
+Apply updates and delete local files that are not present upstream. Do not commit the deletion of `envelope`, `hacker-news`, `linkedin`, `slack`, `stack-overflow`, `twitter`, and `x-twitter`: these Font Awesome icons have no upstream file with the same name, and the built-in networks use them:
 
 ```bash
 node src/scripts/update-social-icons.ts --apply --delete

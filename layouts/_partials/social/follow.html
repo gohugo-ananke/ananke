@@ -6,17 +6,17 @@
 <div class="ananke-socials">
   {{- range $networks -}}
     {{- $network := . -}}
-    {{- $setup := collections.Index $config.networks $network -}}
-    {{- $profile := collections.Index $config $network -}}
+    {{- $setup := collections.Index $config.networks $network | compare.Default collections.Dictionary -}}
+    {{- $profile := collections.Index $config $network | compare.Default collections.Dictionary -}}
     {{- $rel := $profile.rel | compare.Default "" -}}
-    {{- $label := $profile.label | compare.Default $setup.label -}}
+    {{- $label := $profile.label | compare.Default $setup.label | compare.Default $network -}}
 
-    {{- $link := $setup.profile -}}
-    {{- with $profile.username -}}
-      {{- $link = printf $link . -}}
-    {{- end -}}
-    {{- with $profile.profilelink -}}
-      {{- $link = $profile.profilelink -}}
+    {{- $link := partials.Include "func/social/getFollowLink.html" (dict "setup" $setup "profile" $profile) -}}
+    {{- if not $link -}}
+      {{- /* A username helps only when the network has a profile address. */ -}}
+      {{- $missing := compare.Conditional (not $setup.profile) "profilelink" "username or profilelink" -}}
+      {{- fmt.Warnidf "ananke-social-follow-link" "[ananke] No address for the %q follow link, so it is not shown. Set %s in params.ananke.social.%s, or remove the network from params.ananke.social.follow.networks." $network $missing $network -}}
+      {{- continue -}}
     {{- end -}}
 
     {{- $languageDirection := compare.Conditional (compare.Eq $.Site.Language.Direction "rtl") "ml1" "mr1" -}}
@@ -24,18 +24,7 @@
         class="ananke-social-link link-transition {{ $network }} link dib z-999 pt3 pt0-l {{ $languageDirection }}"
         title="follow on {{ $label }} - Opens in a new window"
         aria-label="follow on {{ $label }} - Opens in a new window">
-      {{/* @todo add the following lines to a partial, reused in social/share.html */}}
-      {{- with $setup.icon -}}
-        {{- $icon := resources.Get (fmt.Printf "ananke/socials/%s.svg" .) -}}
-        {{- with $icon -}}
-          <span class="icon">
-            {{ .Content | safe.HTML }}
-            {{/* @todo indicator for missing or misconfigured icon */}}
-          </span>
-        {{- end -}}
-      {{- else -}}
-        {{- $label -}}
-      {{- end -}}
+      {{- partials.Include "social/icon.html" (dict "icon" $setup.icon "label" $label) -}}
     </a>
   {{- end -}}
 </div>
