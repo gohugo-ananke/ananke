@@ -1,6 +1,6 @@
 # Renew the template dispatch token
 
-The workflow `.github/workflows/template-update-dispatch.yml` starts the "Update Ananke release" workflow in `gohugo-ananke/template-hugo-mod` and `gohugo-ananke/template-git-submod` after each stable release. It uses the repository secret `ANANKE_TEMPLATE_DISPATCH_TOKEN`, because the built-in `GITHUB_TOKEN` cannot start workflows in other repositories.
+The workflow `.github/workflows/template-update-dispatch.yml` starts the "Update Ananke release" and "Hugo latest build watch" workflows in `gohugo-ananke/template-hugo-mod` and `gohugo-ananke/template-git-submod` after each stable release. It uses the repository secret `ANANKE_TEMPLATE_DISPATCH_TOKEN`, because the built-in `GITHUB_TOKEN` cannot start workflows in other repositories.
 
 The secret holds a fine-grained personal access token. The organisation limits these tokens to 366 days, so you must replace the token every year.
 
@@ -57,11 +57,11 @@ The dispatch job fails with an authentication error at the next stable release, 
 
    ```bash
    gh run list --repo gohugo-ananke/ananke --workflow template-update-dispatch.yml --limit 1
-   gh run list --repo gohugo-ananke/template-hugo-mod --workflow ananke-release-update.yaml --limit 1
-   gh run list --repo gohugo-ananke/template-git-submod --workflow ananke-release-update.yaml --limit 1
+   gh run list --repo gohugo-ananke/template-hugo-mod --event workflow_dispatch --limit 2
+   gh run list --repo gohugo-ananke/template-git-submod --event workflow_dispatch --limit 2
    ```
 
-   Expected result: the dispatch run passes, and each template repository has one new `workflow_dispatch` run of "Update Ananke release" that passes. If the templates already use the latest release, the runs commit nothing.
+   Expected result: the dispatch run passes, and each template repository has a new `workflow_dispatch` run of "Update Ananke release" and one of "Hugo latest build watch", and both pass. If the templates already use the latest release, the update runs commit nothing.
 
 4. Delete the old token on the [fine-grained token page](https://github.com/settings/personal-access-tokens).
 
@@ -74,6 +74,6 @@ The dispatch job fails with an authentication error at the next stable release, 
 | `Missing secret ANANKE_TEMPLATE_DISPATCH_TOKEN` | The secret is empty or has a different name. Do step 2 again. |
 | `HTTP 401` or `Bad credentials` | The token has expired or was deleted. Create a new token. |
 | `HTTP 403` or `Resource not accessible by personal access token` | The token does not have **Actions: Read and write**, does not include both template repositories, or its resource owner is not `gohugo-ananke`. Edit the token or create a new one. |
-| `HTTP 404` for `ananke-release-update.yaml` | The workflow in a template repository has a different file name now. Update `TEMPLATE_WORKFLOW` in the dispatch workflow. |
+| `HTTP 404` for `ananke-release-update.yaml` or `hugo-release-check.yaml` | The workflow in a template repository has a different file name now. Update `TEMPLATE_WORKFLOWS` in the dispatch workflow. |
 | The token stays pending | A person who is not an organisation owner created it. An owner must approve it under **Pending requests**. |
 | `proxy.golang.org does not list ...` | Not a token problem. The Go module proxy was slow. The daily schedule in `template-hugo-mod` updates it later, or you start the dispatch workflow again. |

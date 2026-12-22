@@ -1,7 +1,14 @@
 name: Dispatch template updates
 
-# Starts "Update Ananke release" in the starter templates after a stable
-# release. The daily cron in the templates stays as a backup.
+# Starts two workflows in the starter templates after a stable release:
+#
+# * "Update Ananke release" commits the new version, but does not build the site.
+# * "Hugo latest build watch" builds the site with the latest Ananke and Hugo
+#   versions, and creates an issue in this repository if it finds a problem. It
+#   selects the Ananke version itself, so it does not have to wait for the update.
+#
+# The daily cron of the update workflow stays as a backup. The daily cron of the
+# build workflow skips Hugo versions that it has already tested.
 #
 # Needs the repository secret ANANKE_TEMPLATE_DISPATCH_TOKEN: a fine-grained
 # token for the two template repositories with "Actions: read and write".
@@ -21,7 +28,7 @@ concurrency:
 
 env:
   GO_MODULE_PATH: github.com/gohugo-ananke/ananke/v2
-  TEMPLATE_WORKFLOW: ananke-release-update.yaml
+  TEMPLATE_WORKFLOWS: ananke-release-update.yaml hugo-release-check.yaml
 
 jobs:
   resolve:
@@ -113,7 +120,7 @@ jobs:
           echo "::error::proxy.golang.org does not list ${TAG} after 40 minutes. The daily cron in the template repository will retry."
           exit 1
 
-      - name: Enable and run the template workflow
+      - name: Enable and run the template workflows
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.ANANKE_TEMPLATE_DISPATCH_TOKEN }}
@@ -128,9 +135,18 @@ jobs:
 
           # GitHub disables scheduled workflows after 60 days without repository
           # activity. Enabling an enabled workflow changes nothing.
-          gh workflow enable "${TEMPLATE_WORKFLOW}" --repo "${REPOSITORY}"
-          gh workflow run "${TEMPLATE_WORKFLOW}" --repo "${REPOSITORY}" \
-            --ref main
+          # A workflow that does not start must not stop the next one.
+          failed=0
+          for workflow in ${TEMPLATE_WORKFLOWS}; do
+            if gh workflow enable "${workflow}" --repo "${REPOSITORY}" &&
+              gh workflow run "${workflow}" --repo "${REPOSITORY}" --ref main; then
+              echo "Started ${workflow}."
+            else
+              echo "::error::Could not start ${workflow} in ${REPOSITORY}."
+              failed=1
+            fi
+          done
+          exit "${failed}"
 
       - name: Write summary
         shell: bash
@@ -140,11 +156,11 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          workflow_url="https://github.com/${REPOSITORY}/actions/workflows/${TEMPLATE_WORKFLOW}"
-
           {
             echo "### ${REPOSITORY}"
             echo
             echo "- Ananke tag: \`${TAG}\`"
-            echo "- Started: [${TEMPLATE_WORKFLOW}](${workflow_url})"
+            for workflow in ${TEMPLATE_WORKFLOWS}; do
+              echo "- Started: [${workflow}](https://github.com/${REPOSITORY}/actions/workflows/${workflow})"
+            done
           } >> "${GITHUB_STEP_SUMMARY}"
