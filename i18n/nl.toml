@@ -10,6 +10,9 @@ other = "Recente {{.Title }}"
 [readMore]
 other = "meer lezen"
 
+[by]
+other = "Door"
+
 [whatsInThis]
 other = "Inhoud van deze {{ .Type }}"
 

@@ -10,6 +10,9 @@ other = "Friss {{.Title }}"
 [readMore]
 other = "Részletek"
 
+[by]
+other = "Szerző"
+
 [whatsInThis]
 other = "{{ .Type }}"
 

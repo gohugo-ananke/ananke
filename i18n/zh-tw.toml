@@ -10,6 +10,9 @@ other = "最近 {{.Title }}"
 [readMore]
 other = "繼續閱讀"
 
+[by]
+other = "作者"
+
 [whatsInThis]
 other = "這個{{ .Type }}中有"
 

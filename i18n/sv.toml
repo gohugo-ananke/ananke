@@ -10,6 +10,9 @@ other = "Senaste {{.Title }}"
 [readMore]
 other = "läs mer"
 
+[by]
+other = "Av"
+
 [whatsInThis]
 other = "Innehåll i {{ .Type }}"
 

@@ -7,7 +7,6 @@
 {{ define "main" }}
   {{- $related_content := .Site.RegularPages.Related . -}}
   {{- $needs_aside := or .Params.toc $related_content -}}
-  {{ $page := .}}
   {{ $section := .Site.GetPage "section" .Section }}
 
   {{/* Calculate a unique class for this post */}}
@@ -23,18 +22,8 @@
       <h1 class="f1 athelas mt3 mb1">
         {{- .Title -}}
       </h1>
-      {{ with .Params.author | compare.Default .Site.Params.author }}
-      <p class="tracked">
-        {{- if compare.Eq $page.Language "de" "en" "es" "fr" "it" "no" "pt" -}}
-          {{- lang.Translate "by" -}}
-        {{ end -}} <strong>
-        {{- if reflect.IsSlice . -}}
-            {{ collections.Delimit . ", " | transform.Markdownify }}
-        {{- else -}}
-            {{ . | transform.Markdownify }}
-        {{- end -}}
-        </strong>
-      </p>
+      {{ with partials.Include "func/GetAuthors.html" . }}
+      <p class="tracked">{{ lang.Translate "by" }} <strong>{{ . }}</strong></p>
       {{ end }}
       {{/* Hugo uses Go's date formatting is set by example. Here are two formats */}}
       {{ if partials.Include "func/ShowDate.html" (dict "page" . "key" "show_single_date") }}

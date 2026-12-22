@@ -10,6 +10,9 @@ other = "Güncel {{.Title }}"
 [readMore]
 other = "daha fazla oku"
 
+[by]
+other = "Yazar"
+
 [whatsInThis]
 other = "Bu {{ .Type }} ne içeriyor"
 
