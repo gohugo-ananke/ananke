@@ -162,7 +162,7 @@ slug = "linkedin"
 label = "LinkedIn"
 color = "#0077b5"
 profile = "http://linkedin.com/in/%s"
-icon = "linkedin" # font awesome brand icon name
+icon = "linkedin" # not shipped for legal reasons (#1056): the link shows its label until the site adds the file
 link = "https://www.linkedin.com/shareArticle"
 [ananke.social.networks.linkedin.particles]
 url = "permalink"
