@@ -1,5 +1,13 @@
-{{- $scratch := page.Store.Get "ananke.hooks" -}}
-{{- partials.Include "func/debug-cli.html" (collections.Dictionary "message" "Hooks Collector" "severity" "debug") -}}
-{{- range $index, $item := $scratch -}}
-    {{- partials.Include "func/debug-cli.html" (collections.Dictionary "message" (printf "%d: %#v" $index $item) "severity" "debug") -}}
+{{- /*
+  Prints the hooks of the whole build in alphabetical order, whether a partial
+  exists for each hook, and on how many pages it ran. Call it from
+  `templates.Defer`, so that all pages are rendered before.
+*/ -}}
+{{- with hugo.Store.Get "ananke.hooks" -}}
+  {{- partials.Include "func/debug-cli.html" (collections.Dictionary "message" (fmt.Printf "Hooks Collector: %d hooks" (len .)) "severity" "debug") -}}
+  {{- range $hook, $used := . -}}
+    {{- $pages := len (hugo.Store.Get (fmt.Printf "ananke.hooks.pages.%s" $hook)) -}}
+    {{- $state := compare.Conditional $used "used" "unused" -}}
+    {{- partials.Include "func/debug-cli.html" (collections.Dictionary "message" (fmt.Printf "%s: %s, pages: %d" $hook $state $pages) "severity" "debug") -}}
+  {{- end -}}
 {{- end -}}

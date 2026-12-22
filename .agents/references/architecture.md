@@ -6,7 +6,7 @@
 
 `partials.Include "hook.html" (dict "hook" "<name>" "context" .)` delegates to `layouts/_partials/filter.html`. The filter renders `layouts/_partials/hooks/<name>.html` when present, with caching when `cache` or `cached` is true. Otherwise it logs the unused hook. Prefer hook partials for site extensions where an appropriate hook exists, rather than overriding core partials.
 
-`layouts/_partials/func/hooks/collector.html` records calls; a deferred template in `baseof.html` dumps them. `[ananke.hooks]` controls `disable_messages` and `verbosity`; `func/debug-cli.html` writes build-log messages.
+With `verbosity = "debug"`, `layouts/_partials/func/hooks/collector.html` records the calls of the whole build in `hugo.Store`; a deferred template in `baseof.html` prints them once, after all pages. `[ananke.hooks]` controls `disable_messages` and `verbosity`; `func/debug-cli.html` writes build-log messages.
 
 Helper partials in `layouts/_partials/func/` often return values instead of markup, including `IsShown`, `ShowDate`, and `GetFeaturedImage`.
 

@@ -1,1 +1,13 @@
-{{- page.Store.Add "ananke.hooks" (slice .hook) -}}
+{{- /*
+  Records a hook call for the report in collector-dump.html. The data is stored
+  for the whole build, because the report runs only once, after all pages.
+  Nothing is recorded unless `ananke.hooks.verbosity` is "debug".
+
+  @param hook The name of the hook.
+*/ -}}
+{{- $config := site.Params.ananke.hooks | compare.Default collections.Dictionary -}}
+{{- if compare.Eq (strings.ToLower ($config.verbosity | compare.Default "")) "debug" -}}
+  {{- $used := templates.Exists (fmt.Printf "_partials/hooks/%s.html" .hook) -}}
+  {{- hugo.Store.SetInMap "ananke.hooks" .hook $used -}}
+  {{- hugo.Store.SetInMap (fmt.Printf "ananke.hooks.pages.%s" .hook) page.RelPermalink true -}}
+{{- end -}}
