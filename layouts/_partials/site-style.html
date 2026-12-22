@@ -1,21 +1,19 @@
 {{- $main_style := dict -}}
 {{- $assets_to_concat := collections.Slice -}}
 
-{{/* Custom CSS configuration with backwards-compatible deprecated fallback. */}}
+{{/*
+  Custom CSS configuration with backwards-compatible deprecated fallback. The
+  theme ships an empty ananke.custom_css, so test for a value, not for the key.
+*/}}
 {{- $custom_css := collections.Slice -}}
-{{- $has_ananke_custom_css := false -}}
-
 {{- with site.Params.ananke -}}
-  {{- $has_ananke_custom_css = collections.IsSet . "custom_css" -}}
-  {{- if $has_ananke_custom_css -}}
-    {{- $custom_css = .custom_css | default collections.Slice -}}
-  {{- end -}}
+  {{- $custom_css = .custom_css | default collections.Slice -}}
 {{- end -}}
 
-{{- if not $has_ananke_custom_css -}}
-  {{- if collections.IsSet site.Params "custom_css" -}}
+{{- if not $custom_css -}}
+  {{- with site.Params.custom_css -}}
     {{- fmt.Warnf "[ananke] %s" "Parameter site.Params.custom_css is deprecated. Use site.Params.ananke.custom_css instead." -}}
-    {{- $custom_css = site.Params.custom_css | default collections.Slice -}}
+    {{- $custom_css = . -}}
   {{- end -}}
 {{- end -}}
 

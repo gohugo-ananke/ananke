@@ -3,9 +3,20 @@ responsive_image_widths = [480, 960, 1440, 1920] # header image widths in pixels
 show_recent_posts = true # show recent posts on the homepage
 show_categories = true # show categories terms on single pages
 copy_code = true # show a copy-to-clipboard button on code blocks (progressive enhancement)
+custom_css = [] # stylesheets added after the theme styles, for example ["custom.css"] for assets/ananke/css/custom.css
 
 [ananke.home]
 content_alignment = "center" # options: left, center, right
+
+# Front matter can override the `show_*` options directly under `ananke`, for
+# example `ananke.show_date`, and `show_list_images` under `ananke.pages`.
+[ananke.pages]
+show_date = true # show dates on single pages and summary cards
+# Unset by default, because a value here takes priority over `show_date`.
+# show_single_date = true # show dates on single pages
+# show_summary_date = true # show dates on summary cards
+show_section_title = true # show the section title on compact summary cards
+show_list_images = false # use image cards on list pages
 
 [ananke.header]
 # Layout of the navigation bar. Each entry is a group of components. Groups are
