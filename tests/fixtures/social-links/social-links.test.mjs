@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -81,8 +82,9 @@ const followWarning = (slug) => {
 const shareWarning = (slug) =>
   new RegExp(`^\\[ananke\\] The network "${slug}" has no share address`);
 
-test("every built-in network has its icon file (#1142)", () => {
+test("every built-in network except LinkedIn has its icon file (#1142)", () => {
   for (const [slug, { icon }] of networks) {
+    if (slug === "linkedin") continue;
     const file = resolve(`assets/ananke/socials/${icon}.svg`);
     assert.match(readFileSync(file, "utf8"), /<svg/, slug);
   }
@@ -165,6 +167,26 @@ for (const icons of [true, false]) {
     });
   }
 }
+
+test("LinkedIn shows its label until the site adds an icon (#1056)", () => {
+  // The theme must not ship this icon: LinkedIn does not allow its free use.
+  assert.equal(
+    existsSync(resolve("assets/ananke/socials/linkedin.svg")),
+    false,
+  );
+  const social = {
+    follow: { networks: ["linkedin"] },
+    share: { networks: ["linkedin"] },
+    linkedin: { username: "jdoe" },
+  };
+  let $ = render(social);
+  assert.equal($("footer a.linkedin").text().trim(), "LinkedIn");
+  assert.equal($("#sharing a.linkedin").text().trim(), "Share on LinkedIn");
+  $ = render(social, [], {
+    "assets/ananke/socials/linkedin.svg": icon("own"),
+  });
+  assert.equal($("a.linkedin svg.fixture-own").length, 3);
+});
 
 test("a missing icon file falls back to the network label (#1142)", () => {
   const $ = render({
