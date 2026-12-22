@@ -6,10 +6,12 @@
 */ -}}
 {{- $page := .page -}}
 {{- $title := $page.Title | compare.Default $page.Site.Title -}}
+{{- $default := compare.Conditional (compare.Ne .featured_image "") "white-90" "light-silver" -}}
+{{- $color := partials.Include "func/header/GetTextColor.html" (collections.Dictionary "page" $page "featured_image" .featured_image "default" $default) -}}
 {{- if compare.Eq .variant "page" -}}
-  <div class="f2 f1-l fw2 white-90 mb0 lh-title">{{ $title }}</div>
+  <div class="f2 f1-l fw2 {{ $color }} mb0 lh-title">{{ $title }}</div>
 {{- else -}}
-  <h1 class="f2 f-subheadline-l fw2 {{ compare.Conditional (compare.Ne .featured_image "") "white-90" "light-silver" }} mb0 lh-title">
+  <h1 class="f2 f-subheadline-l fw2 {{ $color }} mb0 lh-title">
     {{ $title }}
   </h1>
 {{- end -}}

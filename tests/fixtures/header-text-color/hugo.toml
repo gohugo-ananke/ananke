@@ -1,0 +1,3 @@
+title = "Header text colour fixture"
+theme = "ananke"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
