@@ -46,7 +46,7 @@ jobs:
 
   browser:
     runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.65.1-noble
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
     env:
       HOME: /root
     steps:
