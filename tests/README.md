@@ -54,7 +54,7 @@ Lychee checks local files and fragments offline. Absolute fixture URLs are mappe
 
 ## Visual baselines
 
-Both CI generation and comparison use `mcr.microsoft.com/playwright:v1.65.1-noble`, matching the locked Playwright version. Update both when upgrading Playwright. The suite covers six page types at 375 and 1280 pixels. It fixes time and locale, reduces motion, disables animations, and waits for fonts.
+Both CI generation and comparison use `mcr.microsoft.com/playwright:v1.66.0-noble`, matching the locked Playwright version. Update both when upgrading Playwright. The suite covers six page types at 375 and 1280 pixels. It fixes time and locale, reduces motion, disables animations, and waits for fonts.
 
 1. Push the branch and run **Theme tests** with **Generate visual baselines for review as an artifact** enabled.
 2. Download `browser-results` from that run and inspect every image.

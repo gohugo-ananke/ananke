@@ -25,26 +25,31 @@
   ],
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@dnbhq/biome-config": "1.1.3",
     "@dnbhq/lintstaged-config": "0.2.1",
-    "@dnbhq/markdownlint-config": "2.0.0",
-    "@dnbhq/release-config": "2.0.1",
+    "@dnbhq/markdownlint-config": "2.0.1",
+    "@dnbhq/release-config": "2.0.3",
     "@dnbhq/tsconfig": "0.1.6",
     "@iarna/toml": "2.2.5",
-    "@lhci/cli": "0.16.1",
-    "@playwright/test": "1.65.2",
+    "@lhci/cli": "0.17.0",
+    "@playwright/test": "1.66.0",
     "@release-it/conventional-changelog": "12.0.2",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "cheerio": "1.2.0",
     "dotenv": "18.0.10",
-    "html-validate": "11.27.0",
+    "html-validate": "11.29.0",
     "lint-staged": "17.7.0",
     "lockfile-lint": "5.1.1",
-    "release-it": "21.2.0",
+    "release-it": "21.3.0",
     "simple-git-hooks": "2.14.0",
     "typescript": "7.0.2",
     "yaml": "2.9.1"
+  },
+  "overrides": {
+    "micromark-extension-math": {
+      "katex": "^0.18.2"
+    }
   },
   "scripts": {
     "dev": "node ../documentation/scripts/dev.ts",
