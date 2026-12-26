@@ -35,6 +35,8 @@ test("language switcher heading is translated (#1167, #1168)", () => {
     const $ = load(readFileSync(join(output, page), "utf8"));
     const list = $("header ul:has(a[hreflang])");
     assert.equal(list.prev("h4").text().trim(), heading, page);
+    // Without a colour class, the heading is black on the dark header.
+    assert.ok(list.prev("h4").hasClass("white-70"), page);
   }
 });
 
