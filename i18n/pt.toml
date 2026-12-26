@@ -48,3 +48,18 @@ other = "Traduções"
 
 [updated]
 other = "Atualizado"
+
+[calloutNote]
+other = "Nota"
+
+[calloutTip]
+other = "Dica"
+
+[calloutImportant]
+other = "Importante"
+
+[calloutWarning]
+other = "Aviso"
+
+[calloutDanger]
+other = "Perigo"

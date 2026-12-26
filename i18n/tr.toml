@@ -48,3 +48,18 @@ other = "Çeviriler"
 
 [updated]
 other = "Güncellendi"
+
+[calloutNote]
+other = "Not"
+
+[calloutTip]
+other = "İpucu"
+
+[calloutImportant]
+other = "Önemli"
+
+[calloutWarning]
+other = "Uyarı"
+
+[calloutDanger]
+other = "Tehlike"

@@ -48,3 +48,18 @@ other = "Переводы"
 
 [updated]
 other = "Обновлено"
+
+[calloutNote]
+other = "Примечание"
+
+[calloutTip]
+other = "Совет"
+
+[calloutImportant]
+other = "Важно"
+
+[calloutWarning]
+other = "Предупреждение"
+
+[calloutDanger]
+other = "Опасность"

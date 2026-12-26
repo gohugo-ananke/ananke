@@ -56,3 +56,18 @@ other = "Traductions"
 
 [updated]
 other = "Mis à jour"
+
+[calloutNote]
+other = "Remarque"
+
+[calloutTip]
+other = "Astuce"
+
+[calloutImportant]
+other = "Important"
+
+[calloutWarning]
+other = "Avertissement"
+
+[calloutDanger]
+other = "Danger"

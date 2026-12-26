@@ -48,3 +48,18 @@ other = "Vertalingen"
 
 [updated]
 other = "Bijgewerkt"
+
+[calloutNote]
+other = "Opmerking"
+
+[calloutTip]
+other = "Tip"
+
+[calloutImportant]
+other = "Belangrijk"
+
+[calloutWarning]
+other = "Waarschuwing"
+
+[calloutDanger]
+other = "Gevaar"

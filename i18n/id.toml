@@ -56,3 +56,18 @@ other = "Terjemahan"
 
 [updated]
 other = "Diperbarui"
+
+[calloutNote]
+other = "Catatan"
+
+[calloutTip]
+other = "Tips"
+
+[calloutImportant]
+other = "Penting"
+
+[calloutWarning]
+other = "Peringatan"
+
+[calloutDanger]
+other = "Bahaya"

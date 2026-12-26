@@ -45,3 +45,18 @@ other = "अनुवाद"
 
 [updated]
 other = "अपडेट किया गया"
+
+[calloutNote]
+other = "नोट"
+
+[calloutTip]
+other = "सुझाव"
+
+[calloutImportant]
+other = "महत्वपूर्ण"
+
+[calloutWarning]
+other = "चेतावनी"
+
+[calloutDanger]
+other = "खतरा"

@@ -56,3 +56,18 @@ other = "Překlady"
 
 [updated]
 other = "Aktualizováno"
+
+[calloutNote]
+other = "Poznámka"
+
+[calloutTip]
+other = "Tip"
+
+[calloutImportant]
+other = "Důležité"
+
+[calloutWarning]
+other = "Varování"
+
+[calloutDanger]
+other = "Nebezpečí"
