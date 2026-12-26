@@ -15,6 +15,7 @@ import { checkTranslationBranch } from "../../.github/scripts/check-translation-
 import { selectValid } from "../../scripts/localisation/lib/ai.ts";
 import {
   checkForms,
+  hashForms,
   parseCatalogue,
   requiredCategories,
   setMessage,
@@ -314,6 +315,16 @@ test("translations of another commit are recorded as data", () => {
 
       const german = '[send]\nother = "Senden"\n';
       branch("good", { "i18n/de.toml": german });
+      const forged = JSON.parse(read("data/ananke/localisation/de.json"));
+      Object.assign(forged.entries.send, {
+        translator: "eve",
+        reviewer: "ben",
+        target: hashForms({ other: "Senden" }),
+      });
+      branch("forged", {
+        "i18n/de.toml": german,
+        "data/ananke/localisation/de.json": JSON.stringify(forged),
+      });
       branch("new", { "i18n/da.toml": '[send]\nother = "Send"\n' });
       branch("code", { "i18n/de.toml": german, "layouts/a.html": "x" });
       branch("two", { "i18n/de.toml": german, "i18n/fr.toml": german });
@@ -336,6 +347,13 @@ test("translations of another commit are recorded as data", () => {
 
       assert.equal(recordBranch("new").status, 0);
       assert.equal(record("da").send.translator, "anna");
+      // Records in the other commit must not name a translator or reviewer.
+      assert.equal(recordBranch("forged", "--machine").status, 0);
+      assert.equal(record("de").send.translator, "anna");
+      assert.equal(record("de").send.method, "ai");
+      assert.equal(record("de").send.reviewer, undefined);
+      git("checkout", "-q", "--", ".");
+
       assert.equal(recordBranch("good", "--machine").status, 0);
       assert.deepEqual(
         [record("de").send.translator, record("de").send.method],

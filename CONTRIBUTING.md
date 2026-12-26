@@ -166,7 +166,7 @@ You need only a GitHub account:
 
 The check `lint` fails until a maintainer records your translations. You do not need to do anything about it.
 
-Maintainers: read the pull request, then start the workflow [Record translations](https://github.com/gohugo-ananke/ananke/actions/workflows/record-translations.yml) with its number, and select who wrote the texts. The selected answer applies to all changed texts. For a pull request from a fork, the workflow creates the branch `i18n/<language>-updates` in this repository, with the translator as the author. Its summary contains the link to open the new pull request; then close the original one. If the branch already exists from an earlier run, check it and delete it first.
+Maintainers: read the pull request, then start the workflow [Record translations](https://github.com/gohugo-ananke/ananke/actions/workflows/record-translations.yml) with its number, and select who wrote the texts. The selected answer applies to all changed texts; the workflow ignores records in the pull request. For a pull request from a fork, the workflow creates the branch `i18n/<language>-updates` in this repository, with the translator as the author. Its summary contains the link to open the new pull request; then close the original one. If the branch already exists from an earlier run, check it and delete it first.
 
 ### Add a language
 

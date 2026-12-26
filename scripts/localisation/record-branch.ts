@@ -9,7 +9,7 @@
  */
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -99,12 +99,14 @@ function main(): void {
     );
   }
 
-  for (const file of files) {
-    const content = git("show", `${head}:${file}`);
-    if (file.endsWith(".toml")) parseCatalogue(content);
-    else JSON.parse(content);
-    mkdirSync(dirname(join(ROOT, file)), { recursive: true });
-    writeFileSync(join(ROOT, file), content);
+  // The records of the commit are not used: they could name a false translator
+  // or reviewer. All changed texts get the values of --user and --machine.
+  const catalogue = `i18n/${language}.toml`;
+  const content = git("show", `${head}:${catalogue}`);
+  parseCatalogue(content);
+  writeFileSync(join(ROOT, catalogue), content);
+  if (files.length > 1) {
+    console.log("Ignored the translation records of the other commit.");
   }
 
   const tool = join(dirname(fileURLToPath(import.meta.url)), "translate.ts");
