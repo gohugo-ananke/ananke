@@ -4,6 +4,10 @@
   align-items: center;
   gap: 0.75rem;
 }
+/* Without networks, the margin of the empty row must not move the content. */
+.ananke-socials:empty {
+  display: none;
+}
 .ananke-socials a {
   display: inline-block;
   vertical-align: middle;

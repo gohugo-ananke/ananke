@@ -23,3 +23,16 @@ for (const dir of ["ltr", "rtl"]) {
     expect(gaps).toEqual([12, 12, 12]);
   });
 }
+
+test("an empty row of social icons takes no space (#1197)", async ({
+  page,
+}) => {
+  await page.goto("/posts/hello/");
+  await expect(page.locator("#sharing")).toHaveCount(1);
+  await expect(page.locator("#sharing")).toBeHidden();
+  expect(
+    await page
+      .locator("#sharing")
+      .evaluate((row) => getComputedStyle(row).display),
+  ).toBe("none");
+});
