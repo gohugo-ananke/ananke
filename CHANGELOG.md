@@ -1,5 +1,29 @@
 # Changelog
 
+## [2.26.0](https://github.com/gohugo-ananke/ananke/compare/v2.25.0...v2.26.0) (2026-12-26)
+
+### Feat
+
+* **layouts:** show the modification date on single pages ([#1189](https://github.com/gohugo-ananke/ananke/issues/1189)) ([89b3d02](https://github.com/gohugo-ananke/ananke/commit/89b3d0247c959941de4b7cb4e4a0b112a17766a1)), closes [#247](https://github.com/gohugo-ananke/ananke/issues/247)
+
+### Fix
+
+* **layouts:** hide the dash at the start of a wrapped date line ([#1190](https://github.com/gohugo-ananke/ananke/issues/1190)) ([8ec8693](https://github.com/gohugo-ananke/ananke/commit/8ec8693055d21625ba10b99b9d876cf7c3034991)), references [#1189](https://github.com/gohugo-ananke/ananke/issues/1189)
+
+### Build
+
+* **deps:** update dependencies ([#1187](https://github.com/gohugo-ananke/ananke/issues/1187)) ([ca12689](https://github.com/gohugo-ananke/ananke/commit/ca12689924f4e19bbe7a00bb8254eb997dbf6e7a))
+* **deps:** update dependencies ([#1192](https://github.com/gohugo-ananke/ananke/issues/1192)) ([c5a2fc1](https://github.com/gohugo-ananke/ananke/commit/c5a2fc1721eb79021f498b09c3dc9ed5e8cefa2b)), references [#1187](https://github.com/gohugo-ananke/ananke/issues/1187)
+
+### Chore
+
+* **posthaste:** complete project setup ([#1186](https://github.com/gohugo-ananke/ananke/issues/1186)) ([807203b](https://github.com/gohugo-ananke/ananke/commit/807203b567a210924ea42366c315014bd3edb010))
+* **release:** run the checks before a release ([#1191](https://github.com/gohugo-ananke/ananke/issues/1191)) ([8af45bf](https://github.com/gohugo-ananke/ananke/commit/8af45bfe452e6651853aa5c1788b87956e8da40f)), closes [#1022](https://github.com/gohugo-ananke/ananke/issues/1022)
+
+### Ci
+
+* **release:** build the starter templates after a stable release ([#1185](https://github.com/gohugo-ananke/ananke/issues/1185)) ([6cd5d39](https://github.com/gohugo-ananke/ananke/commit/6cd5d39d663a9ed1685002904f0cfa4463dbe24f))
+
 ## [2.25.0](https://github.com/gohugo-ananke/ananke/compare/v2.24.1...v2.25.0) (2026-12-22)
 
 ### Feat
