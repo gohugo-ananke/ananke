@@ -1,0 +1,14 @@
+{{/*
+	ShowLastmod
+
+	Returns true when show_lastmod is on for the page, and the page was modified
+	on a later calendar day than its date. Hugo sets the modification date to the
+	page date when there is no other source, so most pages have equal dates.
+
+	@param . A page.
+	@return boolean True when the modification date should be displayed.
+*/}}
+{{- return and
+	(compare.Gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02"))
+	(partials.Include "func/IsShown.html" (dict "page" . "key" "show_lastmod"))
+-}}
