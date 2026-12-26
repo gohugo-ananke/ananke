@@ -32,8 +32,8 @@
     "@dnbhq/release-config": "2.0.3",
     "@dnbhq/tsconfig": "0.1.6",
     "@iarna/toml": "2.2.5",
-    "@lhci/cli": "0.17.0",
-    "@playwright/test": "1.66.0",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1",
     "@release-it/conventional-changelog": "12.0.2",
     "@types/node": "26.6.12",
     "cheerio": "1.2.0",
@@ -43,12 +43,16 @@
     "lockfile-lint": "5.1.1",
     "release-it": "21.3.0",
     "simple-git-hooks": "2.14.0",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "yaml": "2.9.1"
   },
   "overrides": {
     "micromark-extension-math": {
       "katex": "^0.18.2"
+    },
+    "cheerio": {
+      "css-what": "^8.1.0",
+      "parse5": "^8.1.1"
     }
   },
   "scripts": {
