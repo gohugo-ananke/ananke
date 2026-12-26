@@ -48,3 +48,18 @@ other = "翻译"
 
 [updated]
 other = "更新于"
+
+[calloutNote]
+other = "注意"
+
+[calloutTip]
+other = "提示"
+
+[calloutImportant]
+other = "重要"
+
+[calloutWarning]
+other = "警告"
+
+[calloutDanger]
+other = "危险"

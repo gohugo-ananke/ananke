@@ -1,0 +1,30 @@
+{{- /*
+  callout shortcode
+
+  Renders a highlighted box around Markdown content.
+
+    - positional:  {{< callout "warning" "Optional title" >}}Text{{< /callout >}}
+    - named:       {{< callout type="warning" title="Optional title" >}}Text{{< /callout >}}
+
+  Types: note (default), tip, important, warning, and danger.
+
+  A nested shortcode that outputs HTML needs `unsafe = true` in Hugo's
+  markup.goldmark.renderer settings.
+*/ -}}
+{{- $type := "" -}}
+{{- $title := "" -}}
+{{- if .IsNamedParams -}}
+  {{- $type = .Get "type" -}}
+  {{- $title = .Get "title" -}}
+{{- else -}}
+  {{- $type = .Get 0 -}}
+  {{- $title = .Get 1 -}}
+{{- end -}}
+{{- $type = $type | default "note" | strings.ToLower -}}
+{{- $types := slice "note" "tip" "important" "warning" "danger" -}}
+{{- if not (in $types $type) -}}
+  {{- warnf "[ananke] Unknown callout type %q; using note. Choose note, tip, important, warning, or danger. See %s" $type .Position -}}
+  {{- $type = "note" -}}
+{{- end -}}
+{{- $content := .InnerDeindent | strings.TrimSpace | .Page.RenderString (dict "display" "block") -}}
+{{- partials.Include "callout.html" (dict "type" $type "title" $title "content" $content) -}}

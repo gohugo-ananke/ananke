@@ -96,6 +96,11 @@ params:
     tests: ["tests/e2e/navigation.spec.ts"]
 
 shortcodes:
+  callout:
+    docs: "/content/shortcodes/callout/"
+    tests:
+      - "tests/e2e/shortcodes.spec.ts"
+      - "tests/fixtures/callout/callout.test.mjs"
   edit-page:
     docs: "/content/shortcodes/edit-page/"
     tests: ["tests/e2e/shortcodes.spec.ts"]

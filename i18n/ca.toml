@@ -53,3 +53,18 @@ other = "Traduccions"
 
 [updated]
 other = "Actualitzat"
+
+[calloutNote]
+other = "Nota"
+
+[calloutTip]
+other = "Consell"
+
+[calloutImportant]
+other = "Important"
+
+[calloutWarning]
+other = "Advertència"
+
+[calloutDanger]
+other = "Perill"

@@ -14,6 +14,54 @@
   padding-left: 1rem;
 }
 
+/* ------------------------------------------------------------------ *
+ * Callouts (see layouts/_partials/callout.html)
+ *
+ * The text keeps the colour of the page. The background is a light tint
+ * of the accent, so callouts work on light and dark pages. Sites change
+ * a colour with, for example,
+ * `.ananke-callout-tip { --ananke-callout-accent: teal; }`.
+ * ------------------------------------------------------------------ */
+
+.ananke-callout {
+  --ananke-callout-accent: #357edd;
+
+  background-color: color-mix(
+    in srgb,
+    var(--ananke-callout-accent) 10%,
+    transparent
+  );
+  border-inline-start: 0.25rem solid var(--ananke-callout-accent);
+}
+
+.ananke-callout-tip {
+  --ananke-callout-accent: #19a974;
+}
+
+.ananke-callout-important {
+  --ananke-callout-accent: #5e2ca5;
+}
+
+.ananke-callout-warning {
+  --ananke-callout-accent: #ffb700;
+}
+
+.ananke-callout-danger {
+  --ananke-callout-accent: #e7040f;
+}
+
+.ananke-callout-title {
+  gap: 0.5rem;
+}
+
+.ananke-callout-content > :first-child {
+  margin-top: 0;
+}
+
+.ananke-callout-content > :last-child {
+  margin-bottom: 0;
+}
+
 /* Links in these texts keep the colour of the text on every background. */
 .ananke-footer-text a,
 .ananke-image-credit a {

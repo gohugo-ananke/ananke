@@ -48,3 +48,18 @@ other = "Fordítások"
 
 [updated]
 other = "Frissítve"
+
+[calloutNote]
+other = "Megjegyzés"
+
+[calloutTip]
+other = "Tipp"
+
+[calloutImportant]
+other = "Fontos"
+
+[calloutWarning]
+other = "Figyelmeztetés"
+
+[calloutDanger]
+other = "Veszély"

@@ -94,3 +94,30 @@ test("form fields work with keyboard labels and native validation", async ({
   await page.keyboard.press("Tab");
   await expect(form.getByRole("button", { name: "Send" })).toBeFocused();
 });
+
+test("callouts have a name, a visible title, and Markdown content", async ({
+  page,
+}) => {
+  const main = page.locator("main");
+  await expect(main.getByRole("note")).toHaveCount(5);
+  const note = main.getByRole("note", { name: "Note", exact: true });
+  await expect(note.locator("strong")).toHaveText("note");
+  await expect(
+    note.getByRole("link", { name: "Hugo documentation" }),
+  ).toBeVisible();
+  await expect(main.getByRole("note", { name: "Tip" })).toContainText(
+    "Positional tip.",
+  );
+  await expect(
+    main.getByRole("note", { name: "Important" }).getByRole("listitem"),
+  ).toHaveCount(2);
+  const warning = main.getByRole("note", { name: "Warning: Before you start" });
+  await expect(warning.locator(".ananke-callout-title")).toHaveText(
+    "Before you start",
+  );
+  await expect(warning.locator("svg")).toBeVisible();
+  await expect(warning.locator("p code")).toHaveText("code");
+  await expect(
+    main.getByRole("note", { name: "Danger: Data loss" }),
+  ).toBeVisible();
+});

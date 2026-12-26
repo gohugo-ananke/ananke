@@ -1,0 +1,39 @@
+{{- /*
+  Callout box: note, tip, important, warning, or danger.
+
+  The type is never shown by colour alone: each type has its own icon, and its
+  translated name is the default title. With a custom title, the name of the
+  type stays in the accessible label. Colours are in _styles.css.
+
+  @param type     string         One of the five types.
+  @param title    string         Optional plain-text title.
+  @param content  template.HTML  Rendered content.
+*/ -}}
+{{- $icons := dict
+  "note" `<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>`
+  "tip" `<path d="M9 18h6M10 21h4M9 15c0-1-.5-1.7-1.2-2.4a6 6 0 1 1 8.4 0C15.5 13.3 15 14 15 15z"/>`
+  "important" `<path d="M4 4h16v12h-8l-4 4v-4H4zM12 7v3M12 13v.01"/>`
+  "warning" `<path d="M12 4 2.5 20h19zM12 10v4M12 17v.01"/>`
+  "danger" `<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8zM12 8v4M12 16v.01"/>`
+-}}
+{{- $names := dict
+  "note" (lang.Translate "calloutNote")
+  "tip" (lang.Translate "calloutTip")
+  "important" (lang.Translate "calloutImportant")
+  "warning" (lang.Translate "calloutWarning")
+  "danger" (lang.Translate "calloutDanger")
+-}}
+{{- $name := index $names .type -}}
+{{- $label := $name -}}
+{{- with .title -}}
+  {{- $label = printf "%s: %s" $name . -}}
+{{- end -}}
+<div class="ananke-callout ananke-callout-{{ .type }} pa3 mv4 br2" role="note" aria-label="{{ $label }}">
+  <p class="ananke-callout-title flex items-center b mt0 mb2">
+    <svg class="flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ index $icons .type | safeHTML }}</svg>
+    <span>{{ .title | default $name }}</span>
+  </p>
+  <div class="ananke-callout-content">
+    {{- .content -}}
+  </div>
+</div>

@@ -56,3 +56,18 @@ other = "Käännökset"
 
 [updated]
 other = "Päivitetty"
+
+[calloutNote]
+other = "Huomautus"
+
+[calloutTip]
+other = "Vinkki"
+
+[calloutImportant]
+other = "Tärkeää"
+
+[calloutWarning]
+other = "Varoitus"
+
+[calloutDanger]
+other = "Vaara"

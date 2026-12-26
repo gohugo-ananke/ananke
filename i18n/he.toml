@@ -56,3 +56,18 @@ other = "תרגומים"
 
 [updated]
 other = "עודכן"
+
+[calloutNote]
+other = "הערה"
+
+[calloutTip]
+other = "טיפ"
+
+[calloutImportant]
+other = "חשוב"
+
+[calloutWarning]
+other = "אזהרה"
+
+[calloutDanger]
+other = "סכנה"

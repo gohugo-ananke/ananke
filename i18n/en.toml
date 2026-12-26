@@ -68,3 +68,18 @@ other = "Translations"
 
 [updated]
 other = "Updated"
+
+[calloutNote]
+other = "Note"
+
+[calloutTip]
+other = "Tip"
+
+[calloutImportant]
+other = "Important"
+
+[calloutWarning]
+other = "Warning"
+
+[calloutDanger]
+other = "Danger"

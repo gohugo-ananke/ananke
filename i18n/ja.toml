@@ -56,3 +56,18 @@ other = "翻訳"
 
 [updated]
 other = "更新日"
+
+[calloutNote]
+other = "注記"
+
+[calloutTip]
+other = "ヒント"
+
+[calloutImportant]
+other = "重要"
+
+[calloutWarning]
+other = "警告"
+
+[calloutDanger]
+other = "危険"

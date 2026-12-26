@@ -76,3 +76,18 @@ other = "Hawlfraint © {{ .Year }} {{ .Site.Title }}. Cedwir pob hawl."
 
 [menuToggle]
 other = "Dewislen"
+
+[calloutNote]
+other = "Nodyn"
+
+[calloutTip]
+other = "Awgrym"
+
+[calloutImportant]
+other = "Pwysig"
+
+[calloutWarning]
+other = "Rhybudd"
+
+[calloutDanger]
+other = "Perygl"

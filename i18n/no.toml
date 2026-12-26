@@ -48,3 +48,18 @@ other = "Oversettelser"
 
 [updated]
 other = "Oppdatert"
+
+[calloutNote]
+other = "Merk"
+
+[calloutTip]
+other = "Tips"
+
+[calloutImportant]
+other = "Viktig"
+
+[calloutWarning]
+other = "Advarsel"
+
+[calloutDanger]
+other = "Fare"
