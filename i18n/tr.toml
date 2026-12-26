@@ -61,5 +61,8 @@ other = "Önemli"
 [calloutWarning]
 other = "Uyarı"
 
+[calloutCaution]
+other = "Dikkat"
+
 [calloutDanger]
 other = "Tehlike"

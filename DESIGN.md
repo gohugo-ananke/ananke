@@ -375,7 +375,7 @@ Preformatted blocks are dark (`#222222`) with light text (`#DDDDDD`), horizontal
 
 ### Callouts
 
-A callout highlights a note, tip, important point, warning, or danger in the content. It has an accent border at the start of the line and a 10% tint of the same colour as its background. Text and icon keep the colour of the page, so callouts work on light and dark backgrounds. Each type has its own icon and name, because colour must not be the only sign. Set `--ananke-callout-accent` to change a colour.
+A callout highlights a note, tip, important point, warning, caution, or danger in the content. Authors write it with the `callout` shortcode or as a Markdown alert (`> [!NOTE]`). It has an accent border at the start of the line and a 10% tint of the same colour as its background. Text and icon keep the colour of the page, so callouts work on light and dark backgrounds. Each type has its own icon and name, because colour must not be the only sign. Set `--ananke-callout-accent` to change a colour.
 
 ## Do's and don'ts
 

@@ -48,3 +48,17 @@ Second paragraph with `code`.
 {{< callout type="danger" title="Data loss" >}}
 Named danger.
 {{< /callout >}}
+
+## Alerts
+
+> [!CAUTION] Alert title
+> GitHub alert with `code`.
+
+Text between the alerts.
+
+> [!INFO]
+> Alert with another type.
+
+Text before the quote.
+
+> Normal quote.

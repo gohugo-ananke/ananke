@@ -61,5 +61,8 @@ other = "Важно"
 [calloutWarning]
 other = "Предупреждение"
 
+[calloutCaution]
+other = "Внимание"
+
 [calloutDanger]
 other = "Опасност"

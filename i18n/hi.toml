@@ -58,5 +58,8 @@ other = "महत्वपूर्ण"
 [calloutWarning]
 other = "चेतावनी"
 
+[calloutCaution]
+other = "सावधानी"
+
 [calloutDanger]
 other = "खतरा"

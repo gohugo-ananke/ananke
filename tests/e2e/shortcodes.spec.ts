@@ -99,7 +99,7 @@ test("callouts have a name, a visible title, and Markdown content", async ({
   page,
 }) => {
   const main = page.locator("main");
-  await expect(main.getByRole("note")).toHaveCount(5);
+  await expect(main.getByRole("note")).toHaveCount(7);
   const note = main.getByRole("note", { name: "Note", exact: true });
   await expect(note.locator("strong")).toHaveText("note");
   await expect(
@@ -120,4 +120,15 @@ test("callouts have a name, a visible title, and Markdown content", async ({
   await expect(
     main.getByRole("note", { name: "Danger: Data loss" }),
   ).toBeVisible();
+});
+
+test("alerts render as callouts, and other quotes do not", async ({ page }) => {
+  const main = page.locator("main");
+  const caution = main.getByRole("note", { name: "Caution: Alert title" });
+  await expect(caution.locator("p code")).toHaveText("code");
+  await expect(
+    main.getByRole("note", { name: "Info", exact: true }),
+  ).toContainText("Alert with another type.");
+  await expect(main.locator("blockquote")).toHaveCount(1);
+  await expect(main.locator("blockquote")).toHaveText("Normal quote.");
 });
