@@ -1,0 +1,97 @@
+[more]
+other = "المزيد"
+
+[allTitle]
+other = "جميع {{.Title }}"
+
+[recentTitle]
+other = "أحدث {{.Title }}"
+
+[readMore]
+other = "قراءة المزيد"
+
+[by]
+other = "بقلم"
+
+[whatsInThis]
+other = "محتويات {{ .Type }}"
+
+[related]
+other = "مواضيع ذات صلة"
+
+[yourName]
+other = "الاسم الكريم"
+
+[emailAddress]
+other = "البريد الإلكتروني"
+
+[message]
+other = "الرسالة"
+
+[emailRequiredNote]
+other = "يُرجى إدخال عنوان البريد الإلكتروني."
+
+[send]
+other = "إرسال"
+
+[editPage]
+other = "اقتراح تحسين لهذه الصفحة على GitHub"
+
+[since]
+other = "منذ الإصدار"
+
+[taxonomyPageList]
+other = "فيما يلي الصفحات المصنَّفة ضمن «{{ .Title }}»"
+
+# Arabic has six plural forms.
+[readingTime]
+zero = "أقل من دقيقة قراءة"
+one = "دقيقة قراءة واحدة"
+two = "دقيقتا قراءة"
+few = "{{ .Count }} دقائق قراءة"
+many = "{{ .Count }} دقيقة قراءة"
+other = "{{ .Count }} دقيقة قراءة"
+
+[wordCount]
+zero = "لا توجد كلمات"
+one = "كلمة واحدة"
+two = "كلمتان"
+few = "{{ .Count }} كلمات"
+many = "{{ .Count }} كلمة"
+other = "{{ .Count }} كلمة"
+
+[pageTitle]
+other = "صفحة {{ .Name }}"
+
+[submenuToggle]
+other = "القائمة الفرعية: {{ .Name }}"
+
+[menuToggle]
+other = "القائمة"
+
+[menuOverview]
+other = "نظرة عامة"
+
+[translations]
+other = "الترجمات"
+
+[updated]
+other = "آخر تحديث"
+
+[calloutNote]
+other = "ملاحظة"
+
+[calloutTip]
+other = "نصيحة"
+
+[calloutImportant]
+other = "مهم"
+
+[calloutWarning]
+other = "تحذير"
+
+[calloutCaution]
+other = "تنبيه"
+
+[calloutDanger]
+other = "خطر"
