@@ -34,4 +34,4 @@ Use branches such as `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topi
 
 Use commit messages such as `fix(layouts): correct summary dates`. Pull requests need a summary, motivation, validation results, linked issues, and screenshots for visual changes. Complete `.github/pull_request_template.md` and update documentation for user-facing changes.
 
-Stable releases (`npm run release`) require `main`; prereleases (`npm run release:pre`) require `development`. The release configuration commits, tags, pushes, and publishes a GitHub release. Running it requires authorisation for these actions; validation alone does not authorise publication.
+Stable releases (`npm run release`) require `main`; prereleases (`npm run release:pre`) require `development`. Both first run `npm run release:check` (`npm run check` and `npm run test:static`) and stop if it fails; a dry run skips it. The release configuration commits, tags, pushes, and publishes a GitHub release. Running it requires authorisation for these actions; validation alone does not authorise publication.

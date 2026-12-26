@@ -72,6 +72,7 @@
     "test:quickstart": "node scripts/test-hugo-quickstart.ts",
     "test:quickstart:submodule": "node scripts/test-hugo-quickstart.ts --use-submodule",
     "update:docs": "git add docs/ && (git diff --cached --quiet || git commit -m \"chore(git): update documentation submodule\")",
+    "release:check": "npm run check && npm run test:static",
     "release:dry": "release-it --dry-run --config .release-it.ts",
     "lint:code": "biome check",
     "lint:lockfile": "lockfile-lint --path package-lock.json --validate-https --allowed-hosts npm",
