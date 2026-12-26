@@ -19,10 +19,11 @@
       {{- continue -}}
     {{- end -}}
 
+    {{- $followLabel := lang.Translate "socialFollow" (dict "Name" $label) | compare.Default (fmt.Printf "follow on %s - Opens in a new window" $label) -}}
     <a href="{{ $link }}" target="_blank" rel="noopener{{- with $rel }} {{ . -}}{{- end -}}"
         class="ananke-social-link link-transition {{ $network }} link dib pt3 pt0-l"
-        title="follow on {{ $label }} - Opens in a new window"
-        aria-label="follow on {{ $label }} - Opens in a new window">
+        title="{{ $followLabel }}"
+        aria-label="{{ $followLabel }}">
       {{- partials.Include "social/icon.html" (dict "icon" $setup.icon "label" $label) -}}
     </a>
   {{- end -}}

@@ -9,11 +9,12 @@ Use Hugo compatible with `config/_default/module.toml`. Run `npm ci` for locked 
 ## Commands
 
 * `npm run check`: linting, quickstart tests, and the feature coverage gate; browser tests run separately.
-* `npm run lint`: Biome, lockfile-lint, markdownlint, TypeScript, and yamllint checks. The `lint` job in `.github/workflows/tests.yml` runs it in CI. yamllint is a Python tool; install it locally, for example with `pipx install yamllint`.
+* `npm run lint`: Biome, lockfile-lint, markdownlint, TypeScript, yamllint, and translation checks. The `lint` job in `.github/workflows/tests.yml` runs it in CI. yamllint is a Python tool; install it locally, for example with `pipx install yamllint`.
 * `npm run lint:yaml`: yamllint with `.yamllint.yml` on all YAML files that are not ignored.
 * `npm run lint:code:fix`: Biome fixes; HTML templates, Tachyons source, and asset distribution files are excluded by `biome.json`.
 * `npm run lint:markdown:fix`: Markdown fixes.
 * `npm run lint:typescript`: TypeScript checks without emitting files.
+* `npm run i18n:check`: finds stray texts in templates, unrecorded translations, and old records. After changing English texts, run `npm run i18n:sync`. Read `scripts/localisation/README.md` first; it describes all `i18n:*` commands.
 * `npm test`: quickstart build and generated-HTML assertions against the local working tree.
 * `npm run test:quickstart:submodule`: checks the published theme installation; it does not test local changes.
 * `npm run test:coverage-gate`: feature registration checks, not percentage coverage.
@@ -30,7 +31,7 @@ Select checks relevant to the change. Exclude `scratch/` from searches and check
 
 Follow neighbouring Hugo template and CSS conventions. Existing TypeScript uses two spaces; Biome uses space indentation. Keep Markdown paragraphs on one source line, and use descriptive filenames consistent with neighbouring files.
 
-Use branches such as `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>`, or `refactor/<topic>`. Regular pull requests target `development` for squash merging. Promotion to `main` is a fast-forward push with `npm run promote` (`scripts/promote.ts`), never GitHub's "Rebase and merge", so that both branches keep the same commits. After a stable release, release-it runs `npm run promote -- --sync-development` to fast-forward `development` to the release commit. Do not introduce merge commits.
+Use branches such as `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>`, or `refactor/<topic>`. Use `i18n/<language>-updates` for translations of one language only. Regular pull requests target `development` for squash merging. Promotion to `main` is a fast-forward push with `npm run promote` (`scripts/promote.ts`), never GitHub's "Rebase and merge", so that both branches keep the same commits. After a stable release, release-it runs `npm run promote -- --sync-development` to fast-forward `development` to the release commit. Do not introduce merge commits.
 
 Use commit messages such as `fix(layouts): correct summary dates`. Pull requests need a summary, motivation, validation results, linked issues, and screenshots for visual changes. Complete `.github/pull_request_template.md` and update documentation for user-facing changes.
 

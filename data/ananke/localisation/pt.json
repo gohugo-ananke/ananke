@@ -1,0 +1,206 @@
+{
+  "language": "pt",
+  "name": "Portuguese",
+  "entries": {
+    "more": {
+      "state": "translated",
+      "method": "human",
+      "translator": "eriicf",
+      "source": "7495f80e2c54",
+      "target": "9df2f603d106"
+    },
+    "allTitle": {
+      "state": "translated",
+      "method": "human",
+      "translator": "marado",
+      "source": "9cb63c2c01bb",
+      "target": "abde3d51c759"
+    },
+    "recentTitle": {
+      "state": "translated",
+      "method": "human",
+      "translator": "lazaromenezes",
+      "source": "ef19611887fc",
+      "target": "5f2d103dd6ea"
+    },
+    "readMore": {
+      "state": "translated",
+      "method": "human",
+      "translator": "eriicf",
+      "source": "60473e503f01",
+      "target": "e3a6820c539a"
+    },
+    "by": {
+      "state": "translated",
+      "method": "human",
+      "translator": "regisphilibert",
+      "source": "289c1bca6a02",
+      "target": "42c0095975d8"
+    },
+    "whatsInThis": {
+      "state": "translated",
+      "method": "human",
+      "translator": "eriicf",
+      "source": "8121846b8fdd",
+      "target": "6f881ca60309"
+    },
+    "related": {
+      "state": "translated",
+      "method": "human",
+      "translator": "eriicf",
+      "source": "03dec235141b",
+      "target": "ff470a1eca8a"
+    },
+    "yourName": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "eddex",
+      "source": "339aacdd2cf8",
+      "target": "93beb9c9de79"
+    },
+    "emailAddress": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "eddex",
+      "source": "8d53c5a7d75f",
+      "target": "a40709cc6f8d"
+    },
+    "message": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "eddex",
+      "source": "b320b50e3b1f",
+      "target": "faaa155f69c3"
+    },
+    "emailRequiredNote": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "eddex",
+      "source": "3e1f41c71dfb",
+      "target": "f082a7b60416"
+    },
+    "send": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "eddex",
+      "source": "c9898d234b78",
+      "target": "5719b7abe13a"
+    },
+    "editPage": {
+      "state": "missing"
+    },
+    "since": {
+      "state": "missing"
+    },
+    "taxonomyPageList": {
+      "state": "translated",
+      "method": "human",
+      "translator": "lazaromenezes",
+      "source": "e7fbdd55f5f5",
+      "target": "7ee0916d03d0"
+    },
+    "readingTime": {
+      "state": "missing"
+    },
+    "wordCount": {
+      "state": "missing"
+    },
+    "pageTitle": {
+      "state": "translated",
+      "method": "unknown",
+      "translator": "littleninja",
+      "source": "21c882308802",
+      "target": "383826e0a768"
+    },
+    "submenuToggle": {
+      "state": "missing"
+    },
+    "menuToggle": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "dd08e1ff6fc1",
+      "target": "dd08e1ff6fc1"
+    },
+    "menuOverview": {
+      "state": "missing"
+    },
+    "translations": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "f5eaf491bcf6",
+      "target": "0e82a6606f70"
+    },
+    "updated": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "ccf6f4260e4f",
+      "target": "1e53c7432a39"
+    },
+    "calloutNote": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "17df4429d566",
+      "target": "875cdc5a5b0f"
+    },
+    "calloutTip": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "1a2b8ad5114f",
+      "target": "c0f91410a2b8"
+    },
+    "calloutImportant": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "1164fb043dad",
+      "target": "1bc322664afe"
+    },
+    "calloutWarning": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "abd3f0420646",
+      "target": "f83050109068"
+    },
+    "calloutCaution": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "d96da1a12270",
+      "target": "2f27c44adbc3"
+    },
+    "calloutDanger": {
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "a61204f60e07",
+      "target": "c6ac05ff3fcc"
+    },
+    "notFoundTitle": {
+      "state": "missing"
+    },
+    "copyCode": {
+      "state": "missing"
+    },
+    "copyCodeLabel": {
+      "state": "missing"
+    },
+    "copyCodeDone": {
+      "state": "missing"
+    },
+    "socialFollow": {
+      "state": "missing"
+    },
+    "socialShare": {
+      "state": "missing"
+    },
+    "imageFrom": {
+      "state": "missing"
+    }
+  }
+}

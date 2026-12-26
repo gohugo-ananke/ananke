@@ -19,8 +19,8 @@
   {{- $result.Wrapped -}}
 {{- else -}}
   <div class="code-block">
-    <button class="code-copy" type="button" hidden aria-label="Copy code to clipboard">
-      <span class="code-copy-label" aria-hidden="true">Copy</span>
+    <button class="code-copy" type="button" hidden data-copied="{{ lang.Translate "copyCodeDone" | compare.Default "Copied" }}" aria-label="{{ lang.Translate "copyCode" | compare.Default "Copy code to clipboard" }}">
+      <span class="code-copy-label" aria-hidden="true">{{ lang.Translate "copyCodeLabel" | compare.Default "Copy" }}</span>
     </button>
     {{ $result.Wrapped }}
   </div>

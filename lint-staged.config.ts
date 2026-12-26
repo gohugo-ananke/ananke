@@ -13,6 +13,9 @@ const config: Configuration = createLintStagedConfig({
   },
   overrides: {
     ".github/workflows/**/*.y(a?)ml": ["zizmor --no-exit-codes"],
+    // The check compares all files with each other, so it takes no file names.
+    "{layouts/**/*.html,i18n/*.toml,data/ananke/localisation/*.json}": () =>
+      "npm run i18n:check",
     "package-lock.json": [
       "lockfile-lint --path package-lock.json --validate-https --allowed-hosts npm",
     ],
