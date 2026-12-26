@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.28.0](https://github.com/gohugo-ananke/ananke/compare/v2.27.0...v2.28.0) (2026-12-26)
+
+### Feat
+
+* **home:** add options for the order of the recent posts ([#1206](https://github.com/gohugo-ananke/ananke/issues/1206)) ([7d20973](https://github.com/gohugo-ananke/ananke/commit/7d2097369cf72e1b9e46489b0b8555c8fc04aa6e)), closes [#697](https://github.com/gohugo-ananke/ananke/issues/697), references [#703](https://github.com/gohugo-ananke/ananke/issues/703)
+* **layouts:** show Markdown alerts as callouts ([#1208](https://github.com/gohugo-ananke/ananke/issues/1208)) ([1ff7a19](https://github.com/gohugo-ananke/ananke/commit/1ff7a197c5c60f283c2a1cb4f5c9ea50757ab67c)), references [#989](https://github.com/gohugo-ananke/ananke/issues/989) [#1207](https://github.com/gohugo-ananke/ananke/issues/1207)
+* **shortcodes:** add a callout shortcode ([#1207](https://github.com/gohugo-ananke/ananke/issues/1207)) ([472724c](https://github.com/gohugo-ananke/ananke/commit/472724c1a4a8584ccc5ef0fab8037daf8876a06a)), closes [#989](https://github.com/gohugo-ananke/ananke/issues/989)
+
+### Fix
+
+* **layouts:** keep the social links below open header layers ([#1205](https://github.com/gohugo-ananke/ananke/issues/1205)) ([e7b0b39](https://github.com/gohugo-ananke/ananke/commit/e7b0b39f59884d8bc8d545733395dbbc98150661)), references [gohugo-ananke/documentation#137](https://github.com/gohugo-ananke/documentation/issues/137)
+
 ## [2.27.0](https://github.com/gohugo-ananke/ananke/compare/v2.26.0...v2.27.0) (2026-12-26)
 
 ### Feat
