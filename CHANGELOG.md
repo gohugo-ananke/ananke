@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.27.0](https://github.com/gohugo-ananke/ananke/compare/v2.26.0...v2.27.0) (2026-12-26)
+
+### Feat
+
+* **footer:** add a menu, a text, and a hook to the footer ([#1200](https://github.com/gohugo-ananke/ananke/issues/1200)) ([36b8811](https://github.com/gohugo-ananke/ananke/commit/36b881135ad229d461e65eb917666150a0cda6cd)), closes [#349](https://github.com/gohugo-ananke/ananke/issues/349)
+* **header:** show a credit for the header image ([#1201](https://github.com/gohugo-ananke/ananke/issues/1201)) ([fe22768](https://github.com/gohugo-ananke/ananke/commit/fe2276860747eeaa02fd33f6aa0e9b84c075e4ae)), closes [#406](https://github.com/gohugo-ananke/ananke/issues/406)
+* **layouts:** add a setting to show the title only on the header image ([#1198](https://github.com/gohugo-ananke/ananke/issues/1198)) ([e2ce8e0](https://github.com/gohugo-ananke/ananke/commit/e2ce8e092a993d4e0fd555e53af989342eb26014)), references [#584](https://github.com/gohugo-ananke/ananke/issues/584)
+
+### Fix
+
+* **header:** make the language switcher label readable ([#1202](https://github.com/gohugo-ananke/ananke/issues/1202)) ([9076000](https://github.com/gohugo-ananke/ananke/commit/90760002353fa8675cc7697d4c6022f3ee84701e))
+* **styles:** add more space between the social icons ([#1203](https://github.com/gohugo-ananke/ananke/issues/1203)) ([8a9c976](https://github.com/gohugo-ananke/ananke/commit/8a9c976bcdc1e7f29966082f5d76654b2a0d30ea)), closes [#1197](https://github.com/gohugo-ananke/ananke/issues/1197)
+
+### Chore
+
+* **posthaste:** add Bluesky and move the posted log ([#1195](https://github.com/gohugo-ananke/ananke/issues/1195)) ([87b7187](https://github.com/gohugo-ananke/ananke/commit/87b7187eac6fda0c6a120c3fc213b2c90ac94e63))
+* **posthaste:** add Discord to the default networks ([#1196](https://github.com/gohugo-ananke/ananke/issues/1196)) ([78ac44f](https://github.com/gohugo-ananke/ananke/commit/78ac44f7de67566299e58f672ec4af112585954e))
+* **vscode:** add the deployments repository to the workspace ([#1199](https://github.com/gohugo-ananke/ananke/issues/1199)) ([615d71b](https://github.com/gohugo-ananke/ananke/commit/615d71bf53809be17681a402ff1de4334e1423f4))
+
 ## [2.26.0](https://github.com/gohugo-ananke/ananke/compare/v2.25.0...v2.26.0) (2026-12-26)
 
 ### Feat
