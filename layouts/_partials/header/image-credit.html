@@ -1,0 +1,14 @@
+{{- /*
+  Credit for the header image, from `featured_image_credit` (Markdown) in the
+  front matter of the page or a cascade. Include it only in a header with an
+  image. It does not depend on `omit_header_text`, because a licence can
+  require the credit.
+
+  @param page            page    The current page.
+  @param featured_image  string  Featured image URL.
+*/ -}}
+{{- $color := partials.Include "func/header/GetTextColor.html" (collections.Dictionary "page" .page "featured_image" .featured_image "default" "white-80") -}}
+{{- $align := compare.Conditional (compare.Eq .page.Language.Direction "rtl") "tl" "tr" -}}
+{{- with .page.Params.featured_image_credit -}}
+  <div class="ananke-image-credit f7 lh-copy ph3 ph4-ns pv2 {{ $color }} {{ $align }}">{{ . | transform.Markdownify }}</div>
+{{- end -}}
