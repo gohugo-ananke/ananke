@@ -1,3 +1,9 @@
+.ananke-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
 .ananke-socials a {
   display: inline-block;
   vertical-align: middle;
