@@ -1,0 +1,41 @@
+{{- /*
+  GetOrderedPages
+
+  Sort pages by `ananke.home.order_by` and `ananke.home.order_direction`. The
+  page's Param method resolves front matter > cascade > site parameters.
+  Without a direction, dates start with the newest and other fields ascend.
+  Invalid values give a warning and use the default.
+
+  @param page   page   Page that supplies the settings, for example the homepage.
+  @param pages  pages  Pages to sort.
+  @return pages The sorted pages.
+*/ -}}
+{{- $pages := .pages -}}
+{{- $by := .page.Param "ananke.home.order_by" | compare.Default "weight" -}}
+{{- $direction := .page.Param "ananke.home.order_direction" -}}
+
+{{- if not (collections.In (collections.Slice "weight" "date" "publishdate" "lastmod" "title") $by) -}}
+  {{- fmt.Warnf "[ananke] Invalid ananke.home.order_by %q; using weight. Choose weight, date, publishdate, lastmod, or title." $by -}}
+  {{- $by = "weight" -}}
+{{- end -}}
+{{- $default := compare.Conditional (collections.In (collections.Slice "date" "publishdate" "lastmod") $by) "desc" "asc" -}}
+{{- $direction = $direction | compare.Default $default -}}
+{{- if not (collections.In (collections.Slice "asc" "desc") $direction) -}}
+  {{- fmt.Warnf "[ananke] Invalid ananke.home.order_direction %q; using %s. Choose asc or desc." $direction $default -}}
+  {{- $direction = $default -}}
+{{- end -}}
+
+{{- if compare.Eq $by "date" -}}
+  {{- $pages = $pages.ByDate -}}
+{{- else if compare.Eq $by "publishdate" -}}
+  {{- $pages = $pages.ByPublishDate -}}
+{{- else if compare.Eq $by "lastmod" -}}
+  {{- $pages = $pages.ByLastmod -}}
+{{- else if compare.Eq $by "title" -}}
+  {{- $pages = $pages.ByTitle -}}
+{{- end -}}
+{{- /* For `weight`, keep Hugo's default order: weight, newest date, title. */ -}}
+{{- if compare.Eq $direction "desc" -}}
+  {{- $pages = $pages.Reverse -}}
+{{- end -}}
+{{- return $pages -}}

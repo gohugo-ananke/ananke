@@ -28,6 +28,15 @@ params:
   ananke.custom_css:
     docs: "/configuration/reference/#general-options"
     tests: ["tests/fixtures/custom-css/custom-css.test.mjs"]
+  ananke.home.content_alignment:
+    docs: "/configuration/reference/#homepage"
+    tests: ["tests/fixtures/home-content/home-content.test.mjs"]
+  ananke.home.order_by:
+    docs: "/configuration/reference/#homepage"
+    tests: ["tests/fixtures/home-order/home-order.test.mjs"]
+  ananke.home.order_direction:
+    docs: "/configuration/reference/#homepage"
+    tests: ["tests/fixtures/home-order/home-order.test.mjs"]
   ananke.pages.show_date:
     docs: "/configuration/reference/#dates-section-titles-and-list-cards"
     tests: ["tests/fixtures/date-settings/date-settings.test.mjs"]
