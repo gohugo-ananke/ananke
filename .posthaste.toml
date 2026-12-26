@@ -1,10 +1,10 @@
 version = 1
 
 [posting]
-default_networks = ["mastodon"]
+default_networks = ["mastodon", "bluesky"]
 
 [paths]
-posted_log = "scratch/posthaste/posted.jsonl"
+posted_log = ".posthaste/posted.jsonl"
 
 [credentials]
 use_global = false
