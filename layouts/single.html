@@ -19,9 +19,11 @@
     <header class="mt4 w-100">
       {{- partials.Include "hook.html" ( dict "hook" "article/section-link"  "context" . ) -}}
       {{- partials.IncludeCached "social/share.html" . . -}}
+      {{ if not (partials.Include "func/header/HasPageTitle.html" .) }}
       <h1 class="f1 athelas mt3 mb1">
         {{- .Title -}}
       </h1>
+      {{ end }}
       {{ with partials.Include "func/GetAuthors.html" . }}
       <p class="tracked">{{ lang.Translate "by" }} <strong>{{ . }}</strong></p>
       {{ end }}

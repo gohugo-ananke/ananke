@@ -2,14 +2,20 @@
   Header component: the page title, or the site title if the page has none.
 
   The `site` variant (list pages) renders an `h1`. The `page` variant (single
-  pages) renders a `div`, because the article itself contains the `h1`.
+  pages) renders a `div`, because the article itself contains the `h1`. If the
+  article does not show the title (`show_title_below_image = false`), the `page`
+  variant renders the `h1`.
 */ -}}
 {{- $page := .page -}}
 {{- $title := $page.Title | compare.Default $page.Site.Title -}}
 {{- $default := compare.Conditional (compare.Ne .featured_image "") "white-90" "light-silver" -}}
 {{- $color := partials.Include "func/header/GetTextColor.html" (collections.Dictionary "page" $page "featured_image" .featured_image "default" $default) -}}
 {{- if compare.Eq .variant "page" -}}
+  {{- if partials.Include "func/header/HasPageTitle.html" $page }}
+  <h1 class="f2 f1-l fw2 {{ $color }} mb0 lh-title">{{ $title }}</h1>
+  {{- else }}
   <div class="f2 f1-l fw2 {{ $color }} mb0 lh-title">{{ $title }}</div>
+  {{- end }}
 {{- else -}}
   <h1 class="f2 f-subheadline-l fw2 {{ $color }} mb0 lh-title">
     {{ $title }}

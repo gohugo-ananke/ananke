@@ -1,0 +1,21 @@
+{{- /*
+  Returns true when the header of a single page is the only place that shows the
+  page title, so that the header renders the `h1` and the article does not
+  repeat it.
+
+  This needs `show_title_below_image = false` and a header that shows the title:
+  a featured image, no `omit_header_text`, and `title` in
+  `ananke.header.content`. In all other cases the article keeps its title, so
+  every page has exactly one `h1`.
+
+  @param . page The current page.
+  @return boolean True when only the header shows the title.
+*/ -}}
+{{- $components := .Param "ananke.header.content" | compare.Default (collections.Slice "title" "description") -}}
+{{- return and
+  (compare.Eq .Kind "page")
+  (not (partials.Include "func/IsShown.html" (collections.Dictionary "page" . "key" "show_title_below_image")))
+  (not .Params.omit_header_text)
+  (collections.In $components "title")
+  (compare.Ne (partials.Include "func/GetFeaturedImage.html" .) "")
+-}}

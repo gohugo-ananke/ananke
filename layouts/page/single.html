@@ -11,11 +11,13 @@
     {{- end -}}
 
     <article class="{{ $post_class }} center cf pv5 ph3 ph4-ns mw7{{ if .Params.toc }} flex-auto{{ end }}">
+      {{ if not (partials.Include "func/header/HasPageTitle.html" .) }}
       <header>
         <h1 class="f1">
           {{ .Title }}
         </h1>
       </header>
+      {{ end }}
       <div class="nested-copy-line-height lh-copy hyphenate f4 nested-links {{ $.Param "text_color" | compare.Default "mid-gray" }}">
         {{- partials.Include "hook.html" (dict "hook" "content-before" "context" .) -}}
         {{ .Content }}
