@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.29.0](https://github.com/gohugo-ananke/ananke/compare/v2.28.0...v2.29.0) (2026-12-26)
+
+### Feat
+
+* **i18n:** add Arabic translation ([#1210](https://github.com/gohugo-ananke/ananke/issues/1210)) ([89a3247](https://github.com/gohugo-ananke/ananke/commit/89a32471f7a78bdf9fc7423395806473dc25d5ff))
+* **i18n:** add localisation tools and translation records ([#1211](https://github.com/gohugo-ananke/ananke/issues/1211)) ([9818d3d](https://github.com/gohugo-ananke/ananke/commit/9818d3dcf4babdce6a33e95a5ae953f834105a75)), references [#299](https://github.com/gohugo-ananke/ananke/issues/299) [#392](https://github.com/gohugo-ananke/ananke/issues/392)
+* **i18n:** record translations made in the browser ([#1212](https://github.com/gohugo-ananke/ananke/issues/1212)) ([d7818ff](https://github.com/gohugo-ananke/ananke/commit/d7818ffa5d00ecc27e1e726f7b1091efb7775a1a)), references [#1211](https://github.com/gohugo-ananke/ananke/issues/1211)
+
 ## [2.28.0](https://github.com/gohugo-ananke/ananke/compare/v2.27.0...v2.28.0) (2026-12-26)
 
 ### Feat
