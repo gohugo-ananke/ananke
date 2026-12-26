@@ -16,6 +16,7 @@ show_date = true # show dates on single pages and summary cards
 # show_single_date = true # show dates on single pages
 # show_summary_date = true # show dates on summary cards
 show_lastmod = false # show the modification date on single pages, if it is on a later day than the date
+show_title_below_image = true # repeat the title in the article if the header image of a single page shows it
 show_section_title = true # show the section title on compact summary cards
 show_list_images = false # use image cards on list pages
 
