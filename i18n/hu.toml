@@ -61,5 +61,8 @@ other = "Fontos"
 [calloutWarning]
 other = "Figyelmeztetés"
 
+[calloutCaution]
+other = "Vigyázat"
+
 [calloutDanger]
 other = "Veszély"

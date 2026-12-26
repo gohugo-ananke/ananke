@@ -69,5 +69,8 @@ other = "Důležité"
 [calloutWarning]
 other = "Varování"
 
+[calloutCaution]
+other = "Pozor"
+
 [calloutDanger]
 other = "Nebezpečí"

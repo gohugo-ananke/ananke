@@ -69,5 +69,8 @@ other = "Wichtig"
 [calloutWarning]
 other = "Warnung"
 
+[calloutCaution]
+other = "Vorsicht"
+
 [calloutDanger]
 other = "Gefahr"

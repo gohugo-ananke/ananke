@@ -69,5 +69,8 @@ other = "Penting"
 [calloutWarning]
 other = "Peringatan"
 
+[calloutCaution]
+other = "Hati-hati"
+
 [calloutDanger]
 other = "Bahaya"

@@ -69,5 +69,8 @@ other = "重要"
 [calloutWarning]
 other = "警告"
 
+[calloutCaution]
+other = "注意"
+
 [calloutDanger]
 other = "危険"

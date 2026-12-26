@@ -69,5 +69,8 @@ other = "Tärkeää"
 [calloutWarning]
 other = "Varoitus"
 
+[calloutCaution]
+other = "Varo"
+
 [calloutDanger]
 other = "Vaara"

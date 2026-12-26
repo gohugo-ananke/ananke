@@ -1,0 +1,38 @@
+{{- /*
+  Blockquote render hook.
+
+  Shows alerts, such as `> [!NOTE]`, as callouts (see _partials/callout.html).
+  Other blockquotes keep Hugo's default output.
+
+  Do not rename this file to render-blockquote-alert.html. That template would
+  have priority over a site's own render-blockquote.html, and replace alerts
+  that the site already styles.
+
+  A type that callouts do not know, for example `[!INFO]`, looks like a note and
+  keeps its own name. The fold signs `+` and `-` have no effect: a callout is
+  always open.
+*/ -}}
+{{- if compare.Eq .Type "alert" -}}
+  {{- $type := .AlertType -}}
+  {{- $name := "" -}}
+  {{- if not (collections.In (collections.Slice "note" "tip" "important" "warning" "caution" "danger") $type) -}}
+    {{- $name = strings.Title $type -}}
+    {{- $type = "note" -}}
+  {{- end -}}
+  {{- partials.Include "callout.html" (collections.Dictionary
+    "type" $type
+    "name" $name
+    "title" .AlertTitle
+    "title_text" (.AlertTitle | transform.Plainify | transform.HTMLUnescape)
+    "content" .Text
+    "id" .Attributes.id
+    "class" .Attributes.class
+  ) -}}
+{{- else -}}
+  {{- $attributes := "" -}}
+  {{- range $key, $value := .Attributes -}}
+    {{- $attributes = fmt.Printf "%s %s=\"%s\"" $attributes $key (transform.HTMLEscape (fmt.Print $value)) -}}
+  {{- end -}}
+<blockquote{{ $attributes | safe.HTMLAttr }}>
+{{ .Text }}</blockquote>
+{{ end -}}

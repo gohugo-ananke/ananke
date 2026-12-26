@@ -89,5 +89,8 @@ other = "Pwysig"
 [calloutWarning]
 other = "Rhybudd"
 
+[calloutCaution]
+other = "Gofal"
+
 [calloutDanger]
 other = "Perygl"

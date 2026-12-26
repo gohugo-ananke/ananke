@@ -46,6 +46,7 @@
   --ananke-callout-accent: #ffb700;
 }
 
+.ananke-callout-caution,
 .ananke-callout-danger {
   --ananke-callout-accent: #e7040f;
 }
