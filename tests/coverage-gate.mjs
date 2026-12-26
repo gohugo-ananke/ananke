@@ -31,6 +31,7 @@ const repoRoot = resolve(process.argv[2] || join(here, ".."));
 /** Tables in config/_default/params.toml whose direct keys are gated. */
 const GATED_TABLES = [
   "ananke",
+  "ananke.home",
   "ananke.pages",
   "ananke.footer",
   "ananke.navigation",

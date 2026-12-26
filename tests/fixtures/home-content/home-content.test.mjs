@@ -23,4 +23,6 @@ test("home page with content renders the introduction article (#663)", () => {
   const $ = home("filled");
   assert.equal($("main > article").length, 1);
   assert.equal($("main > article").text().trim(), "Home introduction.");
+  // The default of `ananke.home.content_alignment` is "center".
+  assert.equal($("main > article").hasClass("tc-l"), true);
 });

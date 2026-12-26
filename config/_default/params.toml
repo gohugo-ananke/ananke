@@ -7,6 +7,10 @@ custom_css = [] # stylesheets added after the theme styles, for example ["custom
 
 [ananke.home]
 content_alignment = "center" # options: left, center, right
+# Order of the recent posts. The homepage front matter can override both options.
+# weight: Hugo's default order, by weight, then the newest date, then the title.
+order_by = "weight" # options: weight, date, publishdate, lastmod, title
+order_direction = "" # options: asc, desc; empty is desc for dates, and asc for weight and title
 
 # Front matter can override the `show_*` options directly under `ananke`, for
 # example `ananke.show_date`, and `show_list_images` under `ananke.pages`.
