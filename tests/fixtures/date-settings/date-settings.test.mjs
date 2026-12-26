@@ -154,7 +154,7 @@ for (const variant of ["compact", "image", "post"]) {
             readFileSync(join(output, `cards/${name}/index.html`), "utf8"),
           );
           assert.equal(
-            $("time.f6.mv4.dib.tracked").length,
+            $(".ananke-post-meta time").length,
             scenario.single ? 1 : 0,
           );
         }

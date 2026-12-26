@@ -349,7 +349,7 @@ The footer mirrors the structural background class, contains copyright text, and
 
 ### Article and page content
 
-Single posts use Athelas headlines, tracked metadata, optional sharing links, optional dates, optional reading-time/word-count metadata, the article body, tags, comments, and an optional aside. The article body should keep `lh-copy`, `nested-copy-line-height`, and `nested-links` so prose remains readable and linked content inherits consistent styling.
+Single posts use Athelas headlines, tracked metadata, optional sharing links, optional dates, optional reading-time/word-count metadata (`ananke-post-meta`, a wrapping row with dashes between the items), the article body, tags, comments, and an optional aside. The article body should keep `lh-copy`, `nested-copy-line-height`, and `nested-links` so prose remains readable and linked content inherits consistent styling.
 
 Plain pages use a simpler centered article with `cf pv5 ph3 ph4-ns mw7` and `f4` copy.
 

@@ -96,10 +96,7 @@ test("a site can show the modification date (#247)", () => {
     "2024-01-15T08:00:00Z",
     "2024-03-20T08:00:00Z",
   ]);
-  assert.match(
-    pages.modified.text,
-    /January 15, 2024 - Updated March 20, 2024$/,
-  );
+  assert.match(pages.modified.text, /January 15, 2024 Updated March 20, 2024$/);
   for (const name of ["unmodified", "same-day", "earlier", "disabled"]) {
     assert.deepEqual(pages[name].dates, ["2024-01-15T08:00:00Z"], name);
   }
@@ -108,7 +105,10 @@ test("a site can show the modification date (#247)", () => {
   assert.deepEqual(pages["lastmod-only"].dates, ["2024-03-20T08:00:00Z"]);
   assert.doesNotMatch(pages["lastmod-only"].text, /Updated/);
   assert.deepEqual(pages["date-hidden"].dates, ["2024-03-20T08:00:00Z"]);
-  assert.match(pages["date-hidden"].text, /[^-] Updated March 20, 2024$/);
+  assert.match(
+    pages["date-hidden"].text,
+    /date-hidden Updated March 20, 2024$/,
+  );
 });
 
 test("front matter overrides cascade, and cascade overrides the site (#247)", () => {
@@ -131,8 +131,5 @@ test("the label and date use the site language and date format (#247)", () => {
     site: ["show_lastmod = true"],
     pages: { modified: [date, later] },
   });
-  assert.match(
-    modified.text,
-    /15\. Januar 2024 - Aktualisiert 20\. März 2024$/,
-  );
+  assert.match(modified.text, /15\. Januar 2024 Aktualisiert 20\. März 2024$/);
 });
