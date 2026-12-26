@@ -31,6 +31,9 @@ params:
   ananke.pages.show_date:
     docs: "/configuration/reference/#dates-section-titles-and-list-cards"
     tests: ["tests/fixtures/date-settings/date-settings.test.mjs"]
+  ananke.pages.show_lastmod:
+    docs: "/configuration/reference/#dates-section-titles-and-list-cards"
+    tests: ["tests/fixtures/lastmod/lastmod.test.mjs"]
   ananke.pages.show_section_title:
     docs: "/configuration/reference/#dates-section-titles-and-list-cards"
     tests: ["tests/fixtures/list-cards/list-cards.test.mjs"]
