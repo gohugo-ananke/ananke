@@ -54,6 +54,39 @@
 }
 
 /* ------------------------------------------------------------------ *
+ * Dates, reading time, and word count of a post (layouts/single.html)
+ *
+ * Each item has a dash in the space before it. The row moves back by
+ * that space, so the box hides the dash of the first item on each line,
+ * wherever the line wraps.
+ * ------------------------------------------------------------------ */
+
+.ananke-post-meta {
+  --ananke-post-meta-gap: 1.5em;
+
+  /* The side margin keeps letters that extend past the edge. */
+  clip-path: inset(0 -0.25em);
+}
+
+.ananke-post-meta > * {
+  row-gap: 0.25em;
+  margin-inline-start: calc(-1 * var(--ananke-post-meta-gap));
+}
+
+.ananke-post-meta > * > * {
+  position: relative;
+  padding-inline-start: var(--ananke-post-meta-gap);
+}
+
+.ananke-post-meta > * > *::before {
+  content: "-";
+  position: absolute;
+  inset-inline-start: 0;
+  width: var(--ananke-post-meta-gap);
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ *
  * Header navigation (see layouts/_partials/site-navigation.html)
  *
  * Colours, type, and spacing come from Tachyons classes in the template;

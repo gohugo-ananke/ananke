@@ -25,34 +25,42 @@
       {{ with partials.Include "func/GetAuthors.html" . }}
       <p class="tracked">{{ lang.Translate "by" }} <strong>{{ . }}</strong></p>
       {{ end }}
-      {{/* Hugo uses Go's date formatting is set by example. Here are two formats */}}
       {{ $show_date := partials.Include "func/ShowDate.html" (dict "page" . "key" "show_single_date") }}
-      {{ if $show_date }}
-      <time class="f6 mv4 dib tracked" {{ fmt.Printf `datetime="%s"` (.Date.Format "2006-01-02T15:04:05Z07:00") | safe.HTMLAttr }}>
-        {{- .Date | time.Format (compare.Default "January 2, 2006" .Site.Params.date_format) -}}
-      </time>
-      {{end}}
-      {{ if partials.Include "func/ShowLastmod.html" . }}
-      <span class="f6 mv4 dib tracked">{{ if $show_date }} - {{ end }}{{ lang.Translate "updated" }} <time {{ fmt.Printf `datetime="%s"` (.Lastmod.Format "2006-01-02T15:04:05Z07:00") | safe.HTMLAttr }}>
-        {{- .Lastmod | time.Format (compare.Default "January 2, 2006" .Site.Params.date_format) -}}
-      </time></span>
-      {{ end }}
-
+      {{ $show_lastmod := partials.Include "func/ShowLastmod.html" . }}
       {{/*
           Show "reading time" and "word count" but only if one of the following are true:
           1) A global config `params` value is set `show_reading_time = true`
           2) A section front matter value is set `show_reading_time = true`
           3) A page front matter value is set `show_reading_time = true`
         */}}
-      {{ if (or (compare.Eq (.Param "show_reading_time") true) (compare.Eq $section.Params.show_reading_time true) )}}
-        {{ $readingTime := .ReadingTime }}
-        {{ with .Site.Params.reading_speed }}
-          {{ $readingTime = div (float $.WordCount) . }}
-          {{ $readingTime = math.Ceil $readingTime }}
-          {{ $readingTime = int $readingTime }}
-        {{ end }}
-        <span class="f6 mv4 dib tracked"> - {{ lang.Translate "readingTime" $readingTime }} </span>
-        <span class="f6 mv4 dib tracked"> - {{ lang.Translate "wordCount" .WordCount }} </span>
+      {{ $show_reading_time := or (compare.Eq (.Param "show_reading_time") true) (compare.Eq $section.Params.show_reading_time true) }}
+      {{ if or $show_date $show_lastmod $show_reading_time }}
+      {{/* The CSS of ananke-post-meta adds the dashes between the items, and hides them at the start of a line. */}}
+      <div class="ananke-post-meta pv4 f6 tracked">
+        <div class="flex flex-wrap">
+          {{/* Hugo uses Go's date formatting is set by example. Here are two formats */}}
+          {{ if $show_date }}
+          <time {{ fmt.Printf `datetime="%s"` (.Date.Format "2006-01-02T15:04:05Z07:00") | safe.HTMLAttr }}>
+            {{- .Date | time.Format (compare.Default "January 2, 2006" .Site.Params.date_format) -}}
+          </time>
+          {{ end }}
+          {{ if $show_lastmod }}
+          <span>{{ lang.Translate "updated" }} <time {{ fmt.Printf `datetime="%s"` (.Lastmod.Format "2006-01-02T15:04:05Z07:00") | safe.HTMLAttr }}>
+            {{- .Lastmod | time.Format (compare.Default "January 2, 2006" .Site.Params.date_format) -}}
+          </time></span>
+          {{ end }}
+          {{ if $show_reading_time }}
+          {{ $readingTime := .ReadingTime }}
+          {{ with .Site.Params.reading_speed }}
+            {{ $readingTime = div (float $.WordCount) . }}
+            {{ $readingTime = math.Ceil $readingTime }}
+            {{ $readingTime = int $readingTime }}
+          {{ end }}
+          <span>{{ lang.Translate "readingTime" $readingTime }}</span>
+          <span>{{ lang.Translate "wordCount" .WordCount }}</span>
+          {{ end }}
+        </div>
+      </div>
       {{ end }}
     </header>
     <div class="nested-copy-line-height lh-copy hyphenate {{ $.Param "post_content_classes"  | compare.Default "serif"}} f4 nested-links {{ $.Param "text_color" | compare.Default "mid-gray" }} {{ compare.Conditional (compare.Eq $.Site.Language.Direction "rtl") "pl4-l" "pr4-l" }} {{ if $needs_aside }}w-two-thirds-l{{ else }}w-100-l{{ end }}">
