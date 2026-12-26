@@ -86,3 +86,24 @@ other = "Caution"
 
 [calloutDanger]
 other = "Danger"
+
+[notFoundTitle]
+other = "This is not the page you were looking for"
+
+[copyCode]
+other = "Copy code to clipboard"
+
+[copyCodeLabel]
+other = "Copy"
+
+[copyCodeDone]
+other = "Copied"
+
+[socialFollow]
+other = "follow on {{ .Name }} - Opens in a new window"
+
+[socialShare]
+other = "Share on {{ .Name }}"
+
+[imageFrom]
+other = "image from {{ .Title }}"

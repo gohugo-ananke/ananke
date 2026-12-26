@@ -37,7 +37,7 @@
       var label = button.querySelector(".code-copy-label");
       var previous = label ? label.textContent : null;
       button.classList.add("is-copied");
-      if (label) label.textContent = "Copied";
+      if (label) label.textContent = button.dataset.copied || "Copied";
       window.setTimeout(function () {
         button.classList.remove("is-copied");
         if (label && previous !== null) label.textContent = previous;

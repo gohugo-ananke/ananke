@@ -9,6 +9,10 @@ Thanks for helping improve Ananke. This document describes the current contribut
 * [Branch strategy](#branch-strategy)
   * [Long-lived branches](#long-lived-branches)
   * [Branch naming](#branch-naming)
+* [Translations](#translations)
+  * [Improve or complete a language](#improve-or-complete-a-language)
+  * [Add a language](#add-a-language)
+  * [Translation branches](#translation-branches)
 * [Tests](#tests)
 * [Pull request workflow](#pull-request-workflow)
 * [Circumventing git hooks](#circumventing-git-hooks)
@@ -23,7 +27,7 @@ Thanks for helping improve Ananke. This document describes the current contribut
 * Suggest enhancements
 * Improve documentation
 * Improve templates, styles, or assets
-* Improve translations in `i18n/*.toml`
+* Improve or add [translations](#translations)
 
 ## Release process
 
@@ -78,6 +82,7 @@ npm run prepare
 ```mermaid
 flowchart LR
  feature["feature/*, fix/*, docs/*, refactor/*"] --> development
+ translation["i18n/*-updates"] --> development
  development --> main
  main --> development
 ```
@@ -100,12 +105,72 @@ Use short-lived branches for regular work:
 * `docs/<topic>`
 * `chore/<topic>`
 * `refactor/<topic>`
+* `i18n/<language>-updates`, only for translations; see [Translation branches](#translation-branches)
 
 After a successful rebase between those branches, push with lease:
 
 ```bash
 git push --force-with-lease
 ```
+
+## Translations
+
+The [translation status](https://gohugo-ananke.github.io/documentation/help/translations/) shows how complete each language is in the latest release. A language is finished (green) when all texts are translated and a person wrote or checked each one. You do not need to know Hugo to help: checking AI translations in your own language is as useful as writing new ones.
+
+### Improve or complete a language
+
+This example uses German, `de`. Use the name of the file in `i18n/` for your language, for example `zh-tw`.
+
+1. Fork the repository, install the dependencies with `npm install`, and create the branch from `development`:
+
+   ```bash
+   git switch -c i18n/de-updates development
+   ```
+
+2. Show the texts that need work:
+
+   ```bash
+   npm run i18n:analyse -- de
+   ```
+
+3. Add the missing translations. The script asks for each text:
+
+   ```bash
+   npm run i18n:translate -- de
+   ```
+
+   You can also edit `i18n/de.toml` yourself. Then record your changes with `npm run i18n:translate -- de --record`.
+
+4. Check the texts that no person checked. Confirm or correct each one:
+
+   ```bash
+   npm run i18n:translate -- de --review
+   ```
+
+5. Run `npm run i18n:check`, commit both changed files, and open a pull request into `development`. Use a title such as `feat(i18n): complete the German translation`. As the documentation reason, write "Translation only".
+
+The scripts record your GitHub username with each text, and the status page shows it. They read it from the Git setting `github.user` or from the GitHub CLI; you can also add `--user <username>`.
+
+**Tell us about machine translation.** If AI, DeepL, Google Translate, or a similar tool wrote the text, record it with `--record --machine`. Confirm a text with `--review` only if you know the language well and you read the text yourself.
+
+Keep placeholders such as `{{ .Title }}` unchanged. If you cannot run the scripts, edit the file on GitHub and say in the pull request which texts are your own translations. A maintainer then records them.
+
+### Add a language
+
+Follow the same steps with the slug of the new language, for example `i18n/da-updates` and `npm run i18n:translate -- da`. The script creates the files. Use the slug that sites use as the language key, in lower case. An incomplete language is welcome; it shows as red until it is complete.
+
+### Translation branches
+
+| Rule | Reason |
+| --- | --- |
+| Name the branch `i18n/<language>-updates`, for example `i18n/de-updates` or `i18n/zh-tw-updates`. | Everybody can see who works on which language. |
+| Change only `i18n/<language>.toml` and `data/ananke/localisation/<language>.json`. | Languages do not block each other, and the review needs only one person who knows the language. |
+| Create the branch from the current `development`, and delete it after the merge. Use the same name again for the next update. | Squash merges make an old branch differ from `development`. |
+| Do not change English texts or templates there. Use a `feat/` or `fix/` branch. | A new English text affects all languages. |
+
+The check "Require one language for each translation branch" enforces the name and the files. If `development` gets new English texts while you work, rebase your branch and run `npm run i18n:sync`.
+
+To add or change English texts in the templates, see the [localisation tools](scripts/localisation/README.md).
 
 ## Tests
 
@@ -124,7 +189,7 @@ Follow [the manual testing guide](tests/manual-tests.md) after relevant UI chang
 npm run lint
 ```
 
- `npm run lint` runs Biome, lockfile-lint, markdownlint, the TypeScript check, and yamllint on the whole repository. The `Theme tests` workflow runs the same command in CI.
+ `npm run lint` runs Biome, lockfile-lint, markdownlint, the TypeScript check, yamllint, and the translation check on the whole repository. The `Theme tests` workflow runs the same command in CI.
 
 1. If your change affects behaviour, validate with Hugo locally (for example `hugo` or `hugo server` in the relevant project).
 2. Open a pull request with:

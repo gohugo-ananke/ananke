@@ -95,3 +95,24 @@ other = "تنبيه"
 
 [calloutDanger]
 other = "خطر"
+
+[notFoundTitle]
+other = "هذه ليست الصفحة التي تبحث عنها"
+
+[copyCode]
+other = "نسخ الشيفرة إلى الحافظة"
+
+[copyCodeLabel]
+other = "نسخ"
+
+[copyCodeDone]
+other = "تم النسخ"
+
+[socialFollow]
+other = "المتابعة على {{ .Name }} - يفتح في نافذة جديدة"
+
+[socialShare]
+other = "المشاركة على {{ .Name }}"
+
+[imageFrom]
+other = "صورة من {{ .Title }}"

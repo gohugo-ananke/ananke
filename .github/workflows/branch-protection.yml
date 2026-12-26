@@ -45,3 +45,20 @@ jobs:
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: node .github/scripts/check-documentation-item.mjs
+
+  validate-translation-branch:
+    name: Require one language for each translation branch
+    runs-on: ubuntu-latest
+    if: startsWith(github.head_ref, 'i18n/')
+
+    steps:
+      - name: Check out the merge commit and its parents
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Validate the branch name and the changed files
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: node .github/scripts/check-translation-branch.mjs
