@@ -14,8 +14,9 @@
   padding-left: 1rem;
 }
 
-/* Links in the footer text keep the colour of the text on every background. */
-.ananke-footer-text a {
+/* Links in these texts keep the colour of the text on every background. */
+.ananke-footer-text a,
+.ananke-image-credit a {
   color: inherit;
 }
 

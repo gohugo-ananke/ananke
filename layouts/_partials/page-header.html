@@ -17,6 +17,7 @@
           {{ partials.Include "header/content.html" (collections.Dictionary "page" . "variant" "page" "featured_image" $featured_image) }}
         {{ end }}
       </div>
+      {{ partials.Include "header/image-credit.html" (collections.Dictionary "page" . "featured_image" $featured_image) }}
     </div>
   </header>
 {{ else }}

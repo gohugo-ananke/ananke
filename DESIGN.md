@@ -337,7 +337,7 @@ The base visual language favours crisp rectangular layout with occasional soft c
 
 ### Site header
 
-The site header has two states. With a featured image, the header becomes a cover image with a dimming overlay and white text. Without a featured image, it becomes a solid structural band using `background_color_class` or `bg-black`. Header title defaults to `f2 f-subheadline-l fw2` and supporting text defaults to lightweight responsive copy. `header_text_color` replaces the colour of both. Its site value applies only to headers without an image, because a colour that suits a light band is often unreadable on the dimmed image.
+The site header has two states. With a featured image, the header becomes a cover image with a dimming overlay and white text. Without a featured image, it becomes a solid structural band using `background_color_class` or `bg-black`. Header title defaults to `f2 f-subheadline-l fw2` and supporting text defaults to lightweight responsive copy. `header_text_color` replaces the colour of both. Its site value applies only to headers without an image, because a colour that suits a light band is often unreadable on the dimmed image. A header image can have a small credit (`f7`) at its bottom edge, on the side where a line of text ends.
 
 ### Navigation
 
