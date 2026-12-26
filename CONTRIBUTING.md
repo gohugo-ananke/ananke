@@ -11,6 +11,7 @@ Thanks for helping improve Ananke. This document describes the current contribut
   * [Branch naming](#branch-naming)
 * [Translations](#translations)
   * [Improve or complete a language](#improve-or-complete-a-language)
+  * [Translate in the browser](#translate-in-the-browser)
   * [Add a language](#add-a-language)
   * [Translation branches](#translation-branches)
 * [Tests](#tests)
@@ -153,7 +154,19 @@ The scripts record your GitHub username with each text, and the status page show
 
 **Tell us about machine translation.** If AI, DeepL, Google Translate, or a similar tool wrote the text, record it with `--record --machine`. Confirm a text with `--review` only if you know the language well and you read the text yourself.
 
-Keep placeholders such as `{{ .Title }}` unchanged. If you cannot run the scripts, edit the file on GitHub and say in the pull request which texts are your own translations. A maintainer then records them.
+Keep placeholders such as `{{ .Title }}` unchanged.
+
+### Translate in the browser
+
+You need only a GitHub account:
+
+1. Open the file of your language in [`i18n/` on the `development` branch](https://github.com/gohugo-ananke/ananke/tree/development/i18n), and select the pencil icon. GitHub creates a fork for you.
+2. Compare the file with `en.toml`. Change texts, or copy missing blocks from `en.toml` and translate them.
+3. Open a pull request into `development`. Say if you translated the texts yourself, or if a tool such as DeepL or ChatGPT wrote them. Change only one language.
+
+The check `lint` fails until a maintainer records your translations. You do not need to do anything about it.
+
+Maintainers: read the pull request, then start the workflow [Record translations](https://github.com/gohugo-ananke/ananke/actions/workflows/record-translations.yml) with its number, and select who wrote the texts. The selected answer applies to all changed texts. For a pull request from a fork, the workflow creates the branch `i18n/<language>-updates` in this repository, with the translator as the author. Its summary contains the link to open the new pull request; then close the original one. If the branch already exists from an earlier run, check it and delete it first.
 
 ### Add a language
 
