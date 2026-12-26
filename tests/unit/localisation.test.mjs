@@ -160,6 +160,32 @@ test("the traffic light needs a person for green", () => {
   assert.equal(light("ai", "anna"), "green");
 });
 
+test("translations cannot contain template code", () => {
+  const source = { other: "By {{ .Name }}" };
+  const errors = (other) =>
+    checkForms("de", "by", source, { other }).filter(
+      ({ level }) => level === "error",
+    ).length;
+  assert.equal(errors("Von {{.Name}} {{- .Name -}}"), 0);
+  for (const code of [
+    '{{ printf "%s" .Site }}',
+    "{{ .Name.Secret }}",
+    "{{ .Name | len }}",
+    '{{ "}" }}',
+    "{{ .Name",
+  ]) {
+    assert.ok(errors(`Von {{ .Name }} ${code}`) > 0, code);
+  }
+  for (const toml of [
+    '[by]\nOther = "Von"',
+    '[by]\nother = "Von"\nleftDelim = "<%"',
+    '[by.name]\nother = "Von"',
+    '[[by]]\nother = "Von"',
+  ]) {
+    assert.throws(() => parseCatalogue(toml), /The message "by"/, toml);
+  }
+});
+
 test("AI answers with other keys, forms, or placeholders are not used", () => {
   const request = {
     language: "de",
