@@ -43,6 +43,9 @@ params:
   ananke.pages.show_list_images:
     docs: "/configuration/reference/#dates-section-titles-and-list-cards"
     tests: ["tests/fixtures/list-cards/list-cards.test.mjs"]
+  ananke.footer.text:
+    docs: "/configuration/reference/#footer"
+    tests: ["tests/fixtures/footer/footer.test.mjs"]
   ananke.navigation.submenu_mode:
     docs: "/configuration/reference/#header-and-navigation"
     tests: ["tests/e2e/navigation-modes.spec.ts"]

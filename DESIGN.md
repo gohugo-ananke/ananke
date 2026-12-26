@@ -345,7 +345,7 @@ Navigation contains the home link or logo, optional i18n links, main menu items,
 
 ### Footer
 
-The footer mirrors the structural background class, contains copyright text, and repeats social follow links. Footer text should remain subdued (`white-70`) to keep it secondary to page content.
+The footer mirrors the structural background class, contains copyright text, and repeats social follow links. Below them, it can show the `footer` menu, a short text, and the output of the `footer-content` hook. Footer text should remain subdued (`white-70`) to keep it secondary to page content.
 
 ### Article and page content
 

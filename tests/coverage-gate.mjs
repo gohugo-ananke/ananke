@@ -32,6 +32,7 @@ const repoRoot = resolve(process.argv[2] || join(here, ".."));
 const GATED_TABLES = [
   "ananke",
   "ananke.pages",
+  "ananke.footer",
   "ananke.navigation",
   "ananke.navigation.classes",
 ];
