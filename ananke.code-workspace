@@ -19,6 +19,10 @@
     {
       "path": "../compatibility",
       "name": "Compatibility"
+    },
+    {
+      "path": "../deployments",
+      "name": "Deployments"
     }
   ],
   "settings": {
