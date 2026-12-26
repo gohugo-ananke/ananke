@@ -189,8 +189,10 @@
    menu panel as a stacked list. */
 @media not all and (min-width: 60em) {
   /* A long site title wraps instead of pushing the menu button down. */
+  /* The 1px basis moves the full-width panel to its own row, also when there is
+   * no menu button. */
   .ananke-nav-lead {
-    flex: 1 1 0%;
+    flex: 1 1 1px;
     min-width: 0;
   }
 

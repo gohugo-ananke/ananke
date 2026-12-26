@@ -149,3 +149,29 @@ test.describe("responsive header", () => {
     );
   });
 });
+
+test("the brand has its own row when the site has no menu button", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/about/");
+  // A site without a `main` menu has no button and no slot in this example.
+  await page.evaluate(() => {
+    for (const element of document.querySelectorAll(
+      ".ananke-nav-toggle, .ananke-nav-slot",
+    )) {
+      element.remove();
+    }
+    // Without a menu button, the panel is always visible.
+    const nav = document.querySelector(".ananke-nav");
+    nav?.classList.remove("ananke-nav-collapsed");
+    nav?.classList.add("ananke-nav-expanded");
+  });
+  const brand = await page.locator(".ananke-nav-lead").boundingBox();
+  const panel = await page.locator(".ananke-nav-panel").boundingBox();
+  expect(brand).not.toBeNull();
+  expect(panel).not.toBeNull();
+  if (brand && panel) {
+    expect(brand.y + brand.height).toBeLessThanOrEqual(panel.y);
+  }
+});
