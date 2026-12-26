@@ -15,6 +15,7 @@ import { checkTranslationBranch } from "../../.github/scripts/check-translation-
 import { selectValid } from "../../scripts/localisation/lib/ai.ts";
 import {
   checkForms,
+  hashForms,
   parseCatalogue,
   requiredCategories,
   setMessage,
@@ -57,7 +58,7 @@ function withTheme(files, callback) {
     const write = (name, content) => writeFileSync(join(root, name), content);
     const record = (language) =>
       JSON.parse(read(`data/ananke/localisation/${language}.json`)).entries;
-    callback({ read, run, write, record });
+    callback({ root, read, run, write, record });
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -157,6 +158,32 @@ test("the traffic light needs a person for green", () => {
   assert.equal(light("ai"), "yellow");
   assert.equal(light("unknown"), "yellow");
   assert.equal(light("ai", "anna"), "green");
+});
+
+test("translations cannot contain template code", () => {
+  const source = { other: "By {{ .Name }}" };
+  const errors = (other) =>
+    checkForms("de", "by", source, { other }).filter(
+      ({ level }) => level === "error",
+    ).length;
+  assert.equal(errors("Von {{.Name}} {{- .Name -}}"), 0);
+  for (const code of [
+    '{{ printf "%s" .Site }}',
+    "{{ .Name.Secret }}",
+    "{{ .Name | len }}",
+    '{{ "}" }}',
+    "{{ .Name",
+  ]) {
+    assert.ok(errors(`Von {{ .Name }} ${code}`) > 0, code);
+  }
+  for (const toml of [
+    '[by]\nOther = "Von"',
+    '[by]\nother = "Von"\nleftDelim = "<%"',
+    '[by.name]\nother = "Von"',
+    '[[by]]\nother = "Von"',
+  ]) {
+    assert.throws(() => parseCatalogue(toml), /The message "by"/, toml);
+  }
 });
 
 test("AI answers with other keys, forms, or placeholders are not used", () => {
@@ -265,6 +292,105 @@ test("a new language starts with its first translation", () => {
       assert.equal(read("i18n/da.toml"), '[send]\nother = "Send"\n');
       assert.equal(run("sync", ["--check"]).status, 0);
       assert.equal(run("translate", ["../x", "--user", "anna"]).status, 1);
+    },
+  );
+});
+
+test("translations of another commit are recorded as data", () => {
+  withTheme(
+    {
+      "layouts/a.html": '{{ lang.Translate "send" }}',
+      "i18n/en.toml": '[send]\nother = "Send"\n',
+      "i18n/de.toml": '[send]\nother = "Alt"\n',
+    },
+    ({ root, read, run, write, record }) => {
+      const git = (...args) => {
+        const result = spawnSync(
+          "git",
+          [
+            "-c",
+            "user.name=t",
+            "-c",
+            "user.email=t@example.org",
+            "-c",
+            "commit.gpgsign=false",
+            ...args,
+          ],
+          { cwd: root, encoding: "utf8" },
+        );
+        assert.equal(result.status, 0, result.stderr);
+      };
+      /** Commits files on a new branch, and returns to the main branch. */
+      const branch = (name, files) => {
+        git("switch", "-q", "-c", name, "base");
+        for (const [file, content] of Object.entries(files)) {
+          write(file, content);
+        }
+        git("add", ".");
+        git("commit", "-q", "-m", name);
+        git("switch", "-q", "main");
+      };
+      const recordBranch = (head, ...args) =>
+        run("record-branch", ["--head", head, "--user", "anna", ...args]);
+
+      run("translate", ["de", "--record", "--user", "ben"]);
+      git("init", "-q", "-b", "main");
+      git("add", ".");
+      git("commit", "-q", "-m", "base");
+      git("branch", "base");
+
+      const german = '[send]\nother = "Senden"\n';
+      branch("good", { "i18n/de.toml": german });
+      const forged = JSON.parse(read("data/ananke/localisation/de.json"));
+      Object.assign(forged.entries.send, {
+        translator: "eve",
+        reviewer: "ben",
+        target: hashForms({ other: "Senden" }),
+      });
+      branch("forged", {
+        "i18n/de.toml": german,
+        "data/ananke/localisation/de.json": JSON.stringify(forged),
+      });
+      branch("new", { "i18n/da.toml": '[send]\nother = "Send"\n' });
+      branch("code", { "i18n/de.toml": german, "layouts/a.html": "x" });
+      branch("two", { "i18n/de.toml": german, "i18n/fr.toml": german });
+      branch("english", { "i18n/en.toml": german });
+      branch("broken", { "i18n/de.toml": '[send]\nother = "{{ .No }}"\n' });
+
+      for (const [name, message] of [
+        ["code", /also edits other files: layouts\/a\.html/],
+        ["two", /one language file/],
+        ["english", /English source/],
+        ["--output=x", /./],
+      ]) {
+        const result = recordBranch(name);
+        assert.equal(result.status, 1, name);
+        assert.match(result.output, message);
+        assert.match(read("i18n/de.toml"), /Alt/);
+      }
+      assert.equal(recordBranch("broken").status, 1);
+      git("checkout", "-q", "--", ".");
+
+      assert.equal(recordBranch("new").status, 0);
+      assert.equal(record("da").send.translator, "anna");
+      // Records in the other commit must not name a translator or reviewer.
+      assert.equal(recordBranch("forged", "--machine").status, 0);
+      assert.equal(record("de").send.translator, "anna");
+      assert.equal(record("de").send.method, "ai");
+      assert.equal(record("de").send.reviewer, undefined);
+      git("checkout", "-q", "--", ".");
+
+      assert.equal(recordBranch("good", "--machine").status, 0);
+      assert.deepEqual(
+        [record("de").send.translator, record("de").send.method],
+        ["anna", "ai"],
+      );
+      assert.equal(run("sync", ["--check"]).status, 0);
+
+      // A newer change on the main branch must not get lost.
+      git("add", ".");
+      git("commit", "-q", "-m", "newer");
+      assert.match(recordBranch("good").output, /changed after this branch/);
     },
   );
 });

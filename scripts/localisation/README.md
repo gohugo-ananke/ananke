@@ -12,6 +12,8 @@ To translate the theme into your language, start with [Translations in the contr
 | `npm run i18n:sync` | Update the records after a change of the English texts. |
 | `npm run i18n:check` | Check that templates, translations, and records match. `npm run lint` and the CI run this command. |
 
+The workflow [Record translations](../../.github/workflows/record-translations.yml) uses `record-branch.ts` to record the translations of a pull request that somebody made in the browser. See [Translate in the browser](../../CONTRIBUTING.md#translate-in-the-browser).
+
 Each script explains its options with `--help`, for example `npm run i18n:translate -- --help`.
 
 ## Files

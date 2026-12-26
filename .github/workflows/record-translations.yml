@@ -1,0 +1,164 @@
+name: Record translations
+
+# Records who translated the texts of a pull request that somebody made without
+# the localisation scripts, for example in the browser.
+#
+# A maintainer starts it by hand, after reading the pull request. It uses only
+# the code of `development`; the files of the pull request are data.
+#
+# The built-in token cannot push to a fork. For a fork, the workflow creates the
+# branch i18n/<language>-updates in this repository, with the translator as the
+# author. The maintainer then opens the pull request from the link in the
+# summary: GitHub does not start the checks for changes made with this token.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Number of the pull request
+        type: number
+        required: true
+      origin:
+        description: Who wrote the texts? Ask the translator if you do not know.
+        type: choice
+        required: true
+        options:
+          - Select an answer
+          - A person
+          - AI or another machine translation tool
+
+permissions: {}
+
+concurrency:
+  group: record-translations
+  cancel-in-progress: false
+
+jobs:
+  record:
+    name: Record the translations of a pull request
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PULL_REQUEST: ${{ inputs.pull_request }}
+      ORIGIN: ${{ inputs.origin }}
+
+    steps:
+      - name: Check out development
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: development
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "26"
+
+      - name: Install dependencies without scripts and Git hooks
+        run: npm ci --ignore-scripts
+
+      - name: Read the pull request
+        id: pull
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${ORIGIN}" == "Select an answer" ]]; then
+            echo "::error::Select who wrote the texts."
+            exit 1
+          fi
+          gh api "repos/${GITHUB_REPOSITORY}/pulls/${PULL_REQUEST}" > "${RUNNER_TEMP}/pull.json"
+          read_pull() { jq -r "$1" "${RUNNER_TEMP}/pull.json"; }
+          if [[ "$(read_pull .state)" != "open" || "$(read_pull .base.ref)" != "development" ]]; then
+            echo "::error::The pull request must be open and target development."
+            exit 1
+          fi
+          {
+            echo "sha=$(read_pull .head.sha)"
+            echo "user=$(read_pull .user.login)"
+            echo "user_id=$(read_pull .user.id)"
+            echo "fork=$(read_pull '.head.repo.full_name != .base.repo.full_name')"
+            echo "branch=$(read_pull .head.ref)"
+          } >> "${GITHUB_OUTPUT}"
+          git fetch --quiet origin "refs/pull/${PULL_REQUEST}/head"
+
+      - name: Record the translations
+        id: record
+        shell: bash
+        env:
+          HEAD_SHA: ${{ steps.pull.outputs.sha }}
+          TRANSLATOR: ${{ steps.pull.outputs.user }}
+        run: |
+          set -euo pipefail
+          options=()
+          if [[ "${ORIGIN}" != "A person" ]]; then options+=(--machine); fi
+          node scripts/localisation/record-branch.ts \
+            --head "${HEAD_SHA}" --user "${TRANSLATOR}" "${options[@]}"
+          npm run i18n:check
+
+      - name: Push the recorded translations
+        shell: bash
+        env:
+          HEAD_SHA: ${{ steps.pull.outputs.sha }}
+          TRANSLATOR: ${{ steps.pull.outputs.user }}
+          TRANSLATOR_ID: ${{ steps.pull.outputs.user_id }}
+          IS_FORK: ${{ steps.pull.outputs.fork }}
+          HEAD_BRANCH: ${{ steps.pull.outputs.branch }}
+          TRANSLATION: ${{ steps.record.outputs.language }}
+        run: |
+          set -euo pipefail
+          files=("i18n/${TRANSLATION}.toml" "data/ananke/localisation/${TRANSLATION}.json")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          author="${TRANSLATOR} <${TRANSLATOR_ID}+${TRANSLATOR}@users.noreply.github.com>"
+          title="feat(i18n): update the ${TRANSLATION} translation"
+
+          branch="i18n/${TRANSLATION}-updates"
+          git add -- "${files[@]}"
+          if [[ "${IS_FORK}" == "false" ]]; then
+            # Same files, but on top of the branch of the pull request.
+            branch="${HEAD_BRANCH}"
+            title="chore(i18n): record the ${TRANSLATION} translation"
+            tree="$(mktemp -d)"
+            git worktree add --quiet --detach "${tree}" "${HEAD_SHA}"
+            for file in "${files[@]}"; do
+              mkdir -p "${tree}/$(dirname "${file}")"
+              cp "${file}" "${tree}/${file}"
+            done
+            cd "${tree}"
+            git add -- "${files[@]}"
+          fi
+          if git diff --cached --quiet; then
+            echo "The translations are already recorded." | tee -a "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          fi
+          git commit --quiet --author "${author}" -m "${title}"
+
+          gh auth setup-git
+          if ! git push origin "HEAD:refs/heads/${branch}"; then
+            echo "::error::Cannot push to ${branch}. If the branch is from an earlier run, check it, delete it, and start again."
+            exit 1
+          fi
+
+          url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          if [[ "${IS_FORK}" == "false" ]]; then
+            echo "Recorded the translations in \`${branch}\`. Close and reopen [pull request ${PULL_REQUEST}](${url}/pull/${PULL_REQUEST}) to start its checks." >> "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          fi
+          body="Translations by @${TRANSLATOR} from #${PULL_REQUEST}, with their records.
+
+          * [x] Added or updated feature fixtures and tests: not needed, translation only.
+          * [x] Documentation: translation only.
+
+          Documentation PR or reason: Translation only"
+          query="$(jq -rn --arg title "${title}" --arg body "${body}" \
+            '"expand=1&title=\($title|@uri)&body=\($body|@uri)"')"
+          {
+            echo "Recorded the translations in \`${branch}\`."
+            echo
+            echo "1. [Open the new pull request](${url}/compare/development...${branch}?${query})."
+            echo "2. Close [pull request ${PULL_REQUEST}](${url}/pull/${PULL_REQUEST}) and thank the translator. The commit names the translator as its author."
+          } >> "${GITHUB_STEP_SUMMARY}"

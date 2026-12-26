@@ -59,7 +59,19 @@ export function parseCatalogue(source: string): Catalogue {
   const catalogue: Catalogue = {};
   for (const [key, value] of Object.entries(TOML.parse(source))) {
     const table = typeof value === "string" ? { other: value } : value;
-    if (typeof table !== "object" || table === null) continue;
+    // Hugo also reads other spellings, nested tables, and own delimiters. The
+    // checks do not see those, so they are errors and not only ignored.
+    if (typeof table !== "object" || table === null || Array.isArray(table)) {
+      throw new Error(`The message "${key}" is not a table with texts.`);
+    }
+    for (const [name, text] of Object.entries(table)) {
+      if (
+        !(PLURAL_CATEGORIES as readonly string[]).includes(name) ||
+        typeof text !== "string"
+      ) {
+        throw new Error(`The message "${key}" has an unknown entry "${name}".`);
+      }
+    }
     const forms: Forms = {};
     for (const category of PLURAL_CATEGORIES) {
       const text = (table as Record<string, unknown>)[category];
@@ -134,11 +146,11 @@ export function hashForms(forms: Forms): string {
     .slice(0, 12);
 }
 
+const PLACEHOLDER = /{{-?\s*\.(\w+(?:\.\w+)*)\s*-?}}/g;
+
 /** Names of the template values in a text: `{{ .Title }}` gives `Title`. */
 export function placeholders(text: string): string[] {
-  const names = [...text.matchAll(/{{-?\s*\.(\w+)[^}]*}}/g)].map(
-    (match) => match[1] ?? "",
-  );
+  const names = [...text.matchAll(PLACEHOLDER)].map((match) => match[1] ?? "");
   return [...new Set(names)].sort();
 }
 
@@ -190,6 +202,13 @@ export function checkForms(
       problems.push({
         level: "error",
         message: `${language}/${key} (${category}): unknown placeholder ${unknown.join(", ")}.`,
+      });
+    }
+    // Hugo runs each text as a template, so a translation must not add code.
+    if (/{{|}}/.test(text.replace(PLACEHOLDER, ""))) {
+      problems.push({
+        level: "error",
+        message: `${language}/${key} (${category}): only placeholders such as {{ .Title }} are allowed.`,
       });
     }
   }

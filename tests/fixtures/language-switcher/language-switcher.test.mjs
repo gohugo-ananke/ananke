@@ -1,5 +1,12 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -40,13 +47,29 @@ test("language switcher heading is translated (#1167, #1168)", () => {
   }
 });
 
-test("every language file defines the language switcher heading", () => {
-  const directory = join(source, "../../../i18n");
-  for (const file of readdirSync(directory)) {
-    assert.match(
-      readFileSync(join(directory, file), "utf8"),
-      /^\[translations\]\nother = ".+"$/m,
-      file,
+test("language switcher heading falls back to English", () => {
+  // The theme has no translation file for Icelandic and Faroese. Hugo then
+  // returns an empty text, because the default language also has no text.
+  const site = mkdtempSync(join(tmpdir(), "ananke-switcher-"));
+  try {
+    mkdirSync(join(site, "content"));
+    writeFileSync(
+      join(site, "hugo.toml"),
+      'theme = "ananke"\ndefaultContentLanguage = "is"\n[languages.is]\n[languages.fo]\n',
     );
+    for (const language of ["is", "fo"]) {
+      writeFileSync(
+        join(site, `content/page.${language}.md`),
+        "+++\ntitle = 'Page'\n+++\n",
+      );
+    }
+    const output = buildFixtureSite({ source: site });
+    for (const page of ["page/index.html", "fo/page/index.html"]) {
+      const $ = load(readFileSync(join(output, page), "utf8"));
+      const list = $("header ul:has(a[hreflang])");
+      assert.equal(list.prev("h4").text().trim(), "Translations", page);
+    }
+  } finally {
+    rmSync(site, { recursive: true, force: true });
   }
 });
