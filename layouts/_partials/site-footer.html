@@ -1,3 +1,17 @@
+{{- /*
+  Site footer: the copyright and the follow links, and below them the optional
+  footer content:
+
+    - the entries of the `footer` menu (top level only)
+    - `ananke.footer.text` (Markdown), from page front matter or site parameters
+    - the `footer-content` hook
+
+  Do not cache this partial: the menu marks the current page, the text can be
+  different for each page, and hooks must not run inside a cached partial.
+
+  @param . page The current page.
+*/ -}}
+{{- $page := . -}}
 <footer class="{{ .Site.Params.background_color_class | compare.Default "bg-black" }} bottom-0 w-100 pa3" role="contentinfo">
   <div class="flex flex-wrap justify-between">
   <a class="f4 fw4 hover-white white-70 dib pv2 ph3 no-underline" href="{{ .Site.Home.Permalink }}" >
@@ -5,4 +19,21 @@
   </a>
     <div class="ph3 ph0-ns">{{ partials.IncludeCached "social/follow.html" . }}</div>
   </div>
+  {{- with .Site.Menus.footer }}
+  <ul class="ananke-footer-menu list flex flex-wrap ma0 pa0">
+    {{- range . }}
+    <li>
+      {{- if .URL }}
+      <a class="hover-white white-70 dib pv2 ph3 no-underline" href="{{ .URL }}"{{ if $page.IsMenuCurrent "footer" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- else }}
+      <span class="white-70 dib pv2 ph3">{{ .Name }}</span>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- with .Param "ananke.footer.text" }}
+  <div class="ananke-footer-text f6 lh-copy white-70 pv2 ph3">{{ . | transform.Markdownify }}</div>
+  {{- end }}
+  {{- partials.Include "hook.html" (dict "hook" "footer-content" "context" .) }}
 </footer>

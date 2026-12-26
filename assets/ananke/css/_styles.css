@@ -14,6 +14,11 @@
   padding-left: 1rem;
 }
 
+/* Links in the footer text keep the colour of the text on every background. */
+.ananke-footer-text a {
+  color: inherit;
+}
+
 /* Dark-blue links meet AA contrast on the theme's light surfaces. */
 .nested-links a {
   color: #00449e;
