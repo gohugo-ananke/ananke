@@ -11,7 +11,7 @@ other = "Recenti {{.Title }}"
 other = "leggi di più"
 
 [by]
-other = "Da"
+other = "Di"
 
 [whatsInThis]
 other = "Cosa c'è in {{ .Type }}"
@@ -66,3 +66,24 @@ other = "Attenzione"
 
 [calloutDanger]
 other = "Pericolo"
+
+[notFoundTitle]
+other = "Questa non è la pagina che stavi cercando"
+
+[copyCode]
+other = "Copia il codice negli appunti"
+
+[copyCodeLabel]
+other = "Copia"
+
+[copyCodeDone]
+other = "Copiato"
+
+[socialFollow]
+other = "segui su {{ .Name }} - Si apre in una nuova finestra"
+
+[socialShare]
+other = "Condividi su {{ .Name }}"
+
+[imageFrom]
+other = "immagine da {{ .Title }}"
