@@ -39,7 +39,7 @@
     "@types/node": "26.6.12",
     "cheerio": "1.2.0",
     "dotenv": "18.0.10",
-    "html-validate": "11.29.0",
+    "html-validate": "11.30.0",
     "lint-staged": "17.7.1",
     "lockfile-lint": "5.1.1",
     "release-it": "21.3.0",
