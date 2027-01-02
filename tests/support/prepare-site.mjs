@@ -44,6 +44,7 @@ export function buildFixtureSite(options = {}) {
         "--logLevel",
         "info",
         ...(options.config ? ["--config", options.config] : []),
+        ...(options.clock ? ["--clock", options.clock] : []),
       ],
       { encoding: "utf8" },
     );

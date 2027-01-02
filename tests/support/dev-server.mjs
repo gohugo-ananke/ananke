@@ -10,6 +10,7 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { createGzip } from "node:zlib";
+import { fixedTime } from "./clock.ts";
 import { buildFixtureSite } from "./prepare-site.mjs";
 
 const PORT = Number(process.env.ANANKE_TEST_PORT || 4321);
@@ -28,7 +29,7 @@ const TYPES = {
   ".ico": "image/x-icon",
 };
 
-const root = buildFixtureSite();
+const root = buildFixtureSite({ clock: fixedTime });
 
 function resolvePath(urlPath) {
   const clean = normalize(decodeURIComponent(urlPath.split("?")[0])).replace(
