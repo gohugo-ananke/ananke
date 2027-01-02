@@ -190,25 +190,53 @@
       "target": "a61204f60e07"
     },
     "notFoundTitle": {
-      "state": "missing"
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "83d4758cbc4a",
+      "target": "f30ff2fd79d0"
     },
     "copyCode": {
-      "state": "missing"
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "c4fd17ee5955",
+      "target": "d448040e0243"
     },
     "copyCodeLabel": {
-      "state": "missing"
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "fb14194f724b",
+      "target": "865568b089d6"
     },
     "copyCodeDone": {
-      "state": "missing"
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "b0d37745de8c",
+      "target": "185cc7e5ce0f"
     },
     "socialFollow": {
-      "state": "missing"
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "6ab42da17f43",
+      "target": "855c6a84ca6e"
     },
     "socialShare": {
-      "state": "missing"
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "706d4c139b54",
+      "target": "0f0631d03f50"
     },
     "imageFrom": {
-      "state": "missing"
+      "state": "translated",
+      "method": "ai",
+      "translator": "davidsneighbour",
+      "source": "1f0165553f62",
+      "target": "008d6b85a588"
     }
   }
 }

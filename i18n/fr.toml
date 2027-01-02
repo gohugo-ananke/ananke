@@ -74,3 +74,24 @@ other = "Attention"
 
 [calloutDanger]
 other = "Danger"
+
+[notFoundTitle]
+other = "Ce n’est pas la page que vous cherchiez"
+
+[copyCode]
+other = "Copier le code dans le presse-papiers"
+
+[copyCodeLabel]
+other = "Copier"
+
+[copyCodeDone]
+other = "Copié"
+
+[socialFollow]
+other = "suivre sur {{ .Name }} - S’ouvre dans une nouvelle fenêtre"
+
+[socialShare]
+other = "Partager sur {{ .Name }}"
+
+[imageFrom]
+other = "image de {{ .Title }}"
