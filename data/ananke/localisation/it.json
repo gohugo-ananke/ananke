@@ -33,9 +33,9 @@
     "by": {
       "state": "translated",
       "method": "human",
-      "translator": "regisphilibert",
+      "translator": "giopad",
       "source": "289c1bca6a02",
-      "target": "ef0ce548eb28"
+      "target": "0b3a85437b75"
     },
     "whatsInThis": {
       "state": "translated",
@@ -182,25 +182,53 @@
       "target": "f1df2e4f48ea"
     },
     "notFoundTitle": {
-      "state": "missing"
+      "state": "translated",
+      "method": "human",
+      "translator": "giopad",
+      "source": "83d4758cbc4a",
+      "target": "a80ed07b7b35"
     },
     "copyCode": {
-      "state": "missing"
+      "state": "translated",
+      "method": "human",
+      "translator": "giopad",
+      "source": "c4fd17ee5955",
+      "target": "1c7a0151f88e"
     },
     "copyCodeLabel": {
-      "state": "missing"
+      "state": "translated",
+      "method": "human",
+      "translator": "giopad",
+      "source": "fb14194f724b",
+      "target": "a167d3a3d6a4"
     },
     "copyCodeDone": {
-      "state": "missing"
+      "state": "translated",
+      "method": "human",
+      "translator": "giopad",
+      "source": "b0d37745de8c",
+      "target": "0ce8311952b9"
     },
     "socialFollow": {
-      "state": "missing"
+      "state": "translated",
+      "method": "human",
+      "translator": "giopad",
+      "source": "6ab42da17f43",
+      "target": "aa3069005548"
     },
     "socialShare": {
-      "state": "missing"
+      "state": "translated",
+      "method": "human",
+      "translator": "giopad",
+      "source": "706d4c139b54",
+      "target": "3f61bd5f1d04"
     },
     "imageFrom": {
-      "state": "missing"
+      "state": "translated",
+      "method": "human",
+      "translator": "giopad",
+      "source": "1f0165553f62",
+      "target": "66ef41a62659"
     }
   }
 }
